@@ -1,0 +1,3876 @@
+Pontifica Universidad Católica del Ecuador
+
+Facultad de hábitat, infraestructura y creatividad
+
+Proyecto Integrador
+
+Ingeniería de Software
+Fabián Ignacio de la Cruz Domínguez
+
+Mateo Morales
+Rodrigo Lucano
+Naomy Analuisa
+Gustavo Benalcázar
+
+Índice
+Motivación................................................................................................................. 4
+Glosario ..................................................................................................................... 4
+FASE DE LANZAMIENTO ....................................................................................... 7
+Estándares de Entrega de Documentos................................................................. 7
+Objetivos por cada Gestión ................................................................................... 8
+RF1 Gestión de Proveedores................................................................................ 8
+RF2 Gestión de Productos ................................................................................... 8
+RF3 Gestión de Clientes ...................................................................................... 9
+RF4 Gestión de Facturas ................................................................................... 10
+RF5 Gestión de Orden de Compra ......................................................................11
+RF 6 Gestión de Bodega .....................................................................................11
+RF7 Gestión de Carrito de Compras .................................................................. 12
+Objetivos por roles .............................................................................................. 13
+1.
+
+Líder .......................................................................................................... 13
+
+2.
+
+Administrador de Desarrollo ...................................................................... 13
+
+3.
+
+Administrador de Planeación...................................................................... 14
+
+4.
+
+Administrador de Calidad........................................................................... 14
+
+5.
+
+Administrador de Configuración ................................................................. 15
+
+Minutas ............................................................................................................... 15
+MINUTA DE REUNIONES – LANZAMIENTO PROYECTO TSPi ......................... 15
+Viernes 5 de diciembre de 2025 ................................................................................ 16
+
+Reunión 1 – 09h52 a 10h32 (40 min) ..................................................................... 16
+Reunión 2 – 10h35 a 11h15 (40 min) ..................................................................... 16
+Sábado 6 de diciembre de 2025................................................................................. 16
+Reunión 3 – 17h00 a 17h40 (40 min) ..................................................................... 17
+Reunión 4 – 17h42 a 18h22 (40 min) ..................................................................... 17
+FASE DE ESTRATEGIA ......................................................................................... 19
+Criterios de Estrategia ........................................................................................ 19
+Diseño Conceptual .............................................................................................. 21
+Matriz de Riesgos (TSPi Issue Tracking Log: Form ITL) .................................. 21
+Plan de configuración ......................................................................................... 22
+STRAT (TPSi Strategy Form: Form STRAT) .................................................... 24
+Lista de Verificación ........................................................................................... 25
+FASE DE PLANEACIÓN ........................................................................................ 27
+FASE DE REQUERIMIENTOS ............................................................................... 28
+Asignación de responsables................................................................................. 30
+Requerimientos Funcionales ............................................................................... 30
+Casos de uso:....................................................................................................... 34
+Clasificación de Sommerville – Kotonya ............................................................ 67
+Requerimientos NO Funcionales del Producto ................................................... 68
+PLAN DE PRUEBAS DEL SISTEMA ............................................................... 69
+FASE DE DISEÑO .................................................................................................. 70
+Definiciones de Arquitectura de Software .......................................................... 70
+
+Justificación de la Elección de MVC .................................................................. 71
+Diagrama de Clases ............................................................................................ 72
+Diagramas de Secuencias .................................................................................... 73
+Plan de pruebas de integración ........................................................................... 82
+
+Motivación
+Actualmente, las empresas necesitan integrar sus canales de venta físicos y digitales
+para operar de manera eficiente y mantenerse competitivas. Sin embargo, la falta de
+integración entre estos canales suele< provocar errores en la gestión de inventarios,
+ventas y finanzas, además de retrasos en los procesos administrativos. Esta situación
+evidencia la necesidad de contar con un sistema que centralice la información y permita
+su actualización en tiempo real.
+Este proyecto propone el desarrollo de un Sistema de Venta Híbrido que integre una
+plataforma E-commerce con un Punto de Venta (POS), con el fin de unificar la gestión
+operativa y mejorar la consistencia de los datos. La solución busca facilitar el control de
+inventarios y transacciones, así como mejorar la experiencia del usuario y la toma de
+decisiones empresariales. El sistema será desarrollado siguiendo principios de
+Ingeniería de Software para asegurar su funcionalidad, seguridad y capacidad de
+crecimiento.
+Glosario
+•
+
+AJAX / Fetch: Tecnologías utilizadas para realizar peticiones al servidor de
+forma asíncrona, permitiendo actualizar partes de una página web sin necesidad
+de recargarla por completo.
+
+•
+
+Atomicidad: Propiedad que garantiza que una transacción de base de datos se
+ejecute completamente o no se ejecute en absoluto, evitando estados intermedios
+inconsistentes.
+
+•
+
+Backoffice: Interfaz de administración interna del sistema donde el personal
+gestiona productos, categorías, inventarios y visualiza reportes operativos.
+
+•
+
+Blade: Motor de plantillas del framework Laravel que permite combinar código
+HTML con lógica de PHP de forma limpia y estructurada.
+
+•
+
+Carrito de Compras: Componente del e-commerce que permite a los clientes
+seleccionar y agrupar productos temporalmente antes de finalizar una compra.
+
+•
+
+Checkout: Proceso final de la venta en línea donde el cliente confirma los
+productos del carrito, simula el pago y finaliza la orden de compra.
+
+•
+
+CRUD: Acrónimo de Create, Read, Update, Delete (Crear, Leer, Actualizar y
+Eliminar), que representa las cuatro funciones básicas para la gestión de datos en
+cualquier sistema.
+
+•
+
+DomPDF: Librería de software empleada para convertir plantillas HTML en
+documentos descargables en formato PDF, tales como facturas o reportes de
+ventas.
+
+•
+
+Gestionar: Acción de administrar una entidad mediante la realización de
+operaciones de tipo CRUD.
+
+•
+
+Integridad Referencial: Regla de base de datos que asegura que las relaciones
+entre las tablas se mantengan consistentes, impidiendo la existencia de registros
+huérfanos.
+
+•
+
+IVA (Impuesto al Valor Agregado): Tributo aplicado al consumo de bienes y
+servicios, calculado como un porcentaje sobre el subtotal de una transacción
+comercial.
+
+•
+
+Kardex: Registro histórico y cronológico de todos los movimientos de entrada y
+salida de mercancías en el inventario, permitiendo conocer el saldo actual por
+producto.
+
+•
+
+MVC (Modelo-Vista-Controlador): Patrón de arquitectura que separa la lógica
+de datos (Modelo), la interfaz de usuario (Vista) y la gestión de peticiones
+(Controlador).
+
+•
+
+POS (Point of Sale): Sistema de Punto de Venta diseñado para agilizar el
+proceso de cobro y facturación directamente en el local físico o mostrador.
+
+•
+
+Procedimiento Almacenado (Stored Procedure): Conjunto de instrucciones SQL
+almacenadas en el servidor de base de datos para ejecutar tareas complejas de
+forma centralizada y eficiente.
+
+•
+
+RUC (Registro Único de Contribuyentes): Número de identificación fiscal
+obligatorio para toda persona o empresa que realice actividades económicas
+legales.
+
+•
+
+Stock: Cantidad física de un producto que se encuentra disponible en bodega
+para ser comercializada.
+
+•
+
+Trigger (Disparador): Función de base de datos que se activa automáticamente
+ante una acción específica, como la inserción de una venta, para realizar tareas
+como la actualización de inventarios.
+
+•
+
+WCAG 2.2: Conjunto de pautas internacionales de accesibilidad web que
+aseguran que el sistema sea utilizable por la mayor cantidad posible de personas,
+independientemente de sus capacidades.
+
+•
+
+Administrador: Rol operativo responsable de la gestión del módulo. También
+referido como ‘rol jefe’ en reglas de negocio.
+
+FASE DE LANZAMIENTO
+Estándares de Entrega de Documentos
+para todos los documentos del proyecto se estableció los siguientes estándares:
+•
+
+Tipo de letra: Times New Roman.
+
+•
+
+Tamaño de letra: 12 puntos.
+
+•
+
+Interlineado doble (2.0) en todo el texto.
+
+•
+
+Los márgenes serán de 2,54 cm en cada uno de los lados: superior, inferior,
+izquierdo y derecho.
+
+•
+
+El texto se alineará a la izquierda, sin justificar.
+
+•
+
+La sangría: de 1,27 cm en la primera línea.
+
+•
+
+Un lenguaje claro, conciso e impersonal, redactado en tercera persona.
+
+•
+
+La terminología empleada debe ser consistente con el Glosario del Proyecto.
+
+•
+
+Respetar los términos oficiales para conceptos técnicos y de negocio.
+
+•
+
+Cada documento deberá incluir una sección de metadatos obligatorios.
+
+Esta sección contendrá el título del documento, la versión o revisión, el nombre de los
+autores y sus respectivos roles, así como la fecha de creación y la fecha de la última
+revisión.
+•
+
+Una convención uniforme para la nomenclatura de archivos, utilizando el
+formato PROYECTO-TIPO-CICLO_VERSION.ext.
+
+•
+
+Todo requerimiento debe llevar un ID (ej. RF1) para trazabilidad.
+
+•
+
+Usa el estándar UML 2.5 para consistencia en el diseño.
+
+Objetivos por cada Gestión
+RF1 Gestión de Proveedores
+El sistema proporciona un repositorio centralizado donde se mantiene toda la
+información relevante sobre los proveedores con los que trabaja la empresa. Este
+repositorio se actualiza mediante procesos de registro y mantenimiento que permiten
+conocer quiénes son nuestros proveedores, cómo contactarlos y qué productos pueden
+suministrarnos. La información se mantiene accesible para consulta cuando se necesite
+tomar decisiones de abastecimiento o gestionar relaciones comerciales.
+El sistema captura y almacena el historial de interacciones y transacciones con cada
+proveedor, permitiendo evaluar su desempeño a lo largo del tiempo. Se registran las
+condiciones comerciales acordadas como términos de pago, descuentos y plazos de
+entrega, de manera que esta información esté disponible para optimizar las decisiones
+de compra. El sistema también permite mantener proveedores inactivos en el registro
+sin perder su información histórica.
+El sistema genera análisis comparativos entre proveedores basándose en diferentes
+métricas de desempeño, facilitando la toma de decisiones estratégicas sobre con quién
+trabajar. Se pueden gestionar múltiples contactos por cada proveedor y el sistema puede
+emitir alertas sobre eventos importantes como renovaciones de contrato o cambios en
+las condiciones comerciales.
+RF2 Gestión de Productos
+El sistema permite al Administrador gestionar el catálogo de productos mediante las
+operaciones básicas de creación, actualización, eliminación lógica y consulta por
+parámetros.
+
+Cada producto se registra con su información esencial, incluyendo nombre, categoría,
+precios y stock disponible. Los productos se organizan por categorías para facilitar su
+gestión y búsqueda dentro del módulo correspondiente.
+El sistema proporciona mecanismos de consulta de productos mediante criterios
+específicos, permitiendo visualizar información actualizada del inventario para apoyar
+las operaciones operativas del negocio.
+RF3 Gestión de Clientes
+El sistema mantiene un registro de los clientes que interactúan con la empresa en ambos
+canales de venta. Este registro se construye mediante procesos de captura de
+información básica que permiten identificar y contactar a los clientes. El sistema
+diferencia entre clientes que eligen registrarse formalmente y aquellos que prefieren
+realizar compras sin crear una cuenta, adaptándose a las preferencias de cada usuario sin
+perder la capacidad de procesar sus transacciones.
+El sistema construye un perfil histórico de cada cliente mediante el registro de sus
+compras y comportamientos a lo largo del tiempo. Se manejan múltiples direcciones de
+entrega por cliente y el sistema permite agrupar a los clientes según diferentes criterios
+relevantes para el negocio. Se implementa un mecanismo para fomentar la lealtad del
+cliente mediante programas de puntos o beneficios, y se respetan las preferencias de
+cada cliente sobre cómo desea recibir comunicaciones de la empresa.
+El sistema analiza patrones de comportamiento para crear perfiles más sofisticados que
+anticipen necesidades y preferencias. Los clientes pueden mantener listas de productos
+de interés para futuras compras y el sistema aprovecha fechas especiales para generar
+oportunidades de venta personalizadas. Se pueden establecer categorías diferenciadas de
+
+clientes con beneficios específicos y el sistema personaliza las comunicaciones según el
+perfil de cada cliente.
+RF4 Gestión de Facturas
+El sistema procesa y formaliza las transacciones de venta generando los comprobantes
+fiscales correspondientes. Este proceso captura la información de los productos
+vendidos, calcula automáticamente los montos considerando subtotales, impuestos
+aplicables y descuentos, y registra la forma en que el cliente realizó el pago. El sistema
+genera comprobantes que cumplen con los requisitos legales vigentes y mantiene un
+registro de todas las transacciones realizadas tanto en el local físico como en las ventas
+online.
+El sistema permite aplicar descuentos y códigos promocionales que se validan y aplican
+automáticamente sobre el monto de la venta. Se manejan diferentes tipos de
+comprobantes según las necesidades fiscales del cliente, y el sistema gestiona el proceso
+completo cuando hay devoluciones de productos incluyendo la emisión de notas de
+crédito correspondientes. Los comprobantes se pueden enviar digitalmente a los clientes
+por correo electrónico y el sistema mantiene accesible el historial completo de
+facturación para consultas posteriores.
+El sistema maneja escenarios de facturación más complejos como ventas por
+suscripción con facturación recurrente o sistemas de reserva con pagos anticipados. Se
+puede integrar con plataformas contables externas para mantener sincronizada la
+información financiera de manera automática. El sistema genera análisis sobre la
+facturación permitiendo revisar patrones por períodos de tiempo, y tiene la flexibilidad
+de registrar transacciones donde el cliente utiliza múltiples métodos de pago para
+completar una sola compra.
+
+RF5 Gestión de Orden de Compra
+El sistema formaliza el proceso de solicitud de mercadería a los proveedores mediante
+órdenes de compra estructuradas. Estas órdenes especifican qué productos se necesitan
+y en qué cantidades, y el sistema mantiene un seguimiento del estado de cada orden
+desde que se genera hasta que la mercadería es recibida y verificada. Esto proporciona
+control sobre el proceso de abastecimiento y asegura que haya un registro formal de lo
+que se ha solicitado.
+El sistema identifica automáticamente cuándo es necesario reponer stock basándose en
+niveles mínimos establecidos y puede generar órdenes de compra sugeridas. Cuando se
+solicitan cotizaciones a múltiples proveedores, el sistema facilita la comparación para
+tomar la mejor decisión. Se manejan escenarios donde los proveedores entregan la
+mercadería en múltiples envíos parciales y el sistema valida que lo recibido corresponda
+con lo solicitado. Todo el historial de órdenes con cada proveedor queda registrado para
+análisis posteriores.
+El sistema implementa flujos de aprobación donde órdenes de compra significativas
+requieren autorización antes de enviarse al proveedor. Se puede integrar con los
+procesos de pago para dar seguimiento completo al ciclo desde la orden hasta el pago.
+El sistema proyecta necesidades futuras de compra basándose en tendencias históricas
+de venta y puede alertar sobre proveedores que están retrasándose en sus entregas.
+También se maneja el proceso de devolución de mercadería a proveedores cuando sea
+necesario.
+RF 6 Gestión de Bodega
+El sistema mantiene un control preciso y en tiempo real del inventario mediante el
+registro de todos los movimientos de entrada y salida de productos. Cada vez que se
+realiza una venta o se recibe mercadería, el sistema actualiza automáticamente las
+
+cantidades disponibles. El sistema también gestiona la organización física de la bodega,
+registrando dónde se ubica cada producto para facilitar su localización y manejo.
+El sistema monitorea constantemente los niveles de stock y emite alertas cuando los
+productos están por debajo de los mínimos establecidos, previniendo quiebres de stock.
+Se registran ajustes de inventario que reflejan la realidad del negocio como productos
+dañados, mermas o diferencias encontradas. Cuando la empresa opera con múltiples
+bodegas o ubicaciones de almacenamiento, el sistema gestiona cada una manteniendo
+visibilidad consolidada. Cada movimiento de producto queda registrado creando una
+trazabilidad completa, y el sistema facilita la realización de inventarios físicos
+periódicos con su respectiva conciliación contra los registros del sistema.
+El sistema se integra con tecnología de escaneo mediante códigos de barras o QR que
+agiliza significativamente los procesos de bodega. Para productos perecederos o con
+vencimiento, el sistema gestiona lotes y fechas para asegurar una rotación adecuada. El
+sistema puede reservar inventario para órdenes específicas que aún no se han
+despachado, evitando vender productos ya comprometidos. Se generan análisis sobre la
+rotación del inventario identificando productos de movimiento rápido y lento. El
+sistema también puede integrarse con plataformas logísticas externas para optimizar los
+procesos de preparación y despacho de pedidos.
+RF7 Gestión de Carrito de Compras
+El sistema permite al cliente gestionar un carrito de compras durante su sesión, en el
+cual puede agregar, modificar o eliminar productos antes de finalizar el proceso de
+compra.
+El sistema calcula en tiempo real los totales parciales de la compra, considerando las
+cantidades y precios de los productos seleccionados. El cliente puede cancelar el
+
+proceso de compra o continuar hasta completar la transacción mediante el proceso de
+pago.
+El sistema mantiene la persistencia del carrito durante la sesión activa del usuario,
+garantizando la correcta integración con el proceso de cierre de la transacción digital.
+Objetivos por roles
+1. Líder: Dirigir al equipo y asegurar que los ingenieros reporten los datos del
+proceso y completen su trabajo de la manera planeada.
+•
+
+Objetivo como integrante: Ser un miembro de equipo eficaz y
+cooperativo.
+
+•
+
+Objetivo 1: Construir y mantener un equipo eficaz.
+
+•
+
+Objetivo 2: Motivar a todos los integrantes del equipo a comprometerse
+en el trabajo del proyecto.
+
+•
+
+Objetivo 3: Resolver todos los conflictos entre los integrantes del equipo.
+
+•
+
+Objetivo 4: Mantener al Instructor completamente informado sobre el
+avance del equipo.
+
+•
+
+Objetivo 5: Desenvolverse eficazmente como mediador en las reuniones
+del equipo.
+
+2. Administrador de Desarrollo: Conducir y guiar al equipo en la definición,
+diseño, desarrollo y pruebas del producto.
+•
+
+Objetivo como integrante: Ser un integrante de equipo eficaz y
+cooperativo.
+
+•
+
+Objetivo 1: Generar un producto superior (útil, documentado y que
+cumpla requerimientos y criterios de calidad).
+
+•
+
+Objetivo 2: Utilizar por completo todas las técnicas y habilidades de los
+integrantes del equipo.
+
+3. Administrador de Planeación: Apoyar y guiar a los integrantes del equipo en la
+planeación y seguimiento de su trabajo.
+•
+
+Objetivo como integrante: Ser un miembro de equipo eficaz y
+cooperativo.
+
+•
+
+Objetivo 1: Generar un plan completo, preciso y detallado para el equipo
+y para cada integrante.
+
+•
+
+Objetivo 2: Proporcionar los reportes de estado del equipo de manera
+semanal, completa y precisa.
+
+4. Administrador de Calidad: Apoyar al equipo en la definición de las necesidades
+del proceso, elaborar el plan de calidad y mantener el seguimiento en el proceso
+y en la calidad del producto.
+•
+
+Objetivo como integrante: Ser un miembro de equipo eficaz y
+cooperativo.
+
+•
+
+Objetivo 1: Asegurar que todos los integrantes reporten precisa y
+propiamente los datos de TSPi.
+
+•
+
+Objetivo 2: Garantizar que el equipo siga el TSPi y genere un producto
+de calidad.
+
+•
+
+Objetivo 3: Dirigir y registrar todas las inspecciones bajo los estándares
+del equipo.
+
+•
+
+Objetivo 4: Registrar todas las reuniones e incluirlas en la carpeta del
+proyecto.
+
+5. Administrador de Configuración: Colaborar con el equipo en la determinación,
+obtención y mantenimiento de las herramientas necesarias para cumplir con las
+necesidades administrativas y aplicar la tecnología definida.
+•
+
+Objetivo como integrante: Ser un miembro de equipo eficaz y
+cooperativo.
+
+•
+
+Objetivo 1: Proveer al equipo las herramientas y métodos
+(administración de cambios, configuración y ambiente de desarrollo)
+para su trabajo.
+
+•
+
+Objetivo 2: Asegurar que ningún cambio no autorizado se aplique en la
+línea base.
+
+•
+
+Objetivo 3: Mantener el Reporte de Asuntos y Riesgos (ITL) actualizado
+y reportarlo semanalmente.
+
+•
+
+Objetivo 4: Establecer y dar seguimiento a los objetivos de reúso para el
+ciclo de desarrollo.
+
+Minutas
+MINUTA DE REUNIONES – LANZAMIENTO PROYECTO TSPi
+●
+
+Proyecto: Sistema de Inventarios, Facturación y Carrito
+
+●
+
+Equipo: 5
+
+●
+
+Líder: Mateo Morales
+
+●
+
+Fechas: 05 y 06 de diciembre de 2025
+
+●
+
+Medio: Reuniones virtuales (Zoom)
+
+●
+
+Participantes: Mateo Morales, Rodrigo Lucano, Naomy Analuisa,
+
+Gustavo Benalcázar
+
+●
+
+Objetivo general: Definir especificaciones iniciales del trabajo,
+
+estándares de documentación y objetivos del proyecto (equipo, roles y módulos).
+Viernes 5 de diciembre de 2025
+Reunión 1 – 09h52 a 10h32 (40 min)
+●
+
+Se revisó la consigna del taller TSPi y el alcance del sistema (módulos de
+
+Inventarios, Facturación y Carrito).
+●
+
+Se acordó trabajar aplicando TSPi con los roles: Líder, Administrador de
+
+Planificación, Administrador de Calidad/Proceso, Administrador de
+Soporte/Configuración y Desarrolladores.
+●
+
+Se decidió que el proyecto se centrará en esos tres módulos y que todas
+
+las actividades se documentarán.
+Reunión 2 – 10h35 a 11h15 (40 min)
+●
+
+Se discutió qué debe contener el estándar de documentación: formato de
+
+los documentos, secciones mínimas, nombres de archivos y estructura de carpetas.
+●
+
+Se decidió que el Administrador de Calidad (QA) elaborará un borrador
+
+de estándar de documentación y organización de archivos para la siguiente reunión.
+●
+
+Se conversó sobre el nombre del trabajo en grupo y el esquema de
+
+nombres para los archivos (incluyendo nombre del equipo, módulo y versión).
+●
+
+Se realizó una primera lluvia de ideas de objetivos generales y objetivos
+
+por módulo, sin cerrar todavía su redacción final.
+●
+
+Se acordó que Mateo Morales consolidará esta lista preliminar de
+
+objetivos para revisarla el sábado.
+Sábado 6 de diciembre de 2025
+
+Reunión 3 – 17h00 a 17h40 (40 min)
+●
+
+Se revisó la lista preliminar de objetivos preparados con base en la
+
+reunión anterior.
+●
+
+Se discutió el propósito general del proyecto, la importancia de la calidad
+
+del producto y el uso disciplinado del proceso TSPi.
+●
+
+Se aprobaron los objetivos generales del equipo, entre ellos: entregar el
+
+sistema a tiempo, garantizar una calidad mínima aceptable y utilizar correctamente las
+formas y prácticas de TSPi.
+●
+
+Se revisaron los roles del equipo (Líder, Planificación, Calidad, Soporte y
+
+Desarrolladores) y se empezaron a proponer objetivos específicos para cada rol.
+Reunión 4 – 17h42 a 18h22 (40 min)
+●
+
+Se completó la definición de objetivos por rol, acordando
+
+responsabilidades y metas para: Líder, Administrador de Planificación, Administrador
+de Calidad, Administrador de Soporte y Desarrolladores.
+●
+
+Se discutieron y aprobaron los objetivos específicos para los módulos de
+
+Inventarios, Facturación y Carrito, diferenciando entre objetivos críticos, opcionales y
+deseables.
+●
+
+Se revisaron las tablas y anexos que se deben completar (formas TSPi y
+
+anexos de objetivos/roles) y se aclaró cómo se van a llenar.
+●
+
+Se acordó que el Administrador de Calidad integrará los objetivos y roles
+
+en el documento de estándar de documentación.
+●
+
+Se acordó que el Administrador de Planificación utilizará estos objetivos
+
+para elaborar el primer plan de tareas y tiempos del proyecto.
+●
+
+Cada integrante se comprometió a llenar las formas que le corresponden
+
+(INFO, WEEK, etc.) de acuerdo con su rol.
+
+Lista de Verificación
+Lista de Verificación: Estándares de Documentación
+1. Formato y Apariencia
+•
+
+Tipografía: ¿Se utiliza exclusivamente la fuente Times New Roman en tamaño
+12 puntos?
+
+•
+
+Interlineado: ¿Todo el cuerpo del texto mantiene un interlineado doble (2.0)?
+
+•
+
+Márgenes: ¿Se respetan los 2,54 cm (1 pulgada) en los cuatro costados de la
+página?
+
+•
+
+Alineación: ¿El texto está alineado a la izquierda, verificando que no esté
+justificado?
+
+•
+
+Sangría: ¿Cada párrafo inicia con una sangría de 1,27 cm en la primera línea?
+
+2. Estilo y Terminología
+•
+
+Persona Gramatical: ¿El documento está redactado íntegramente en tercera
+persona?
+
+•
+
+Consistencia de Glosario: ¿Los términos utilizados coinciden exactamente con
+las definiciones del Glosario del Proyecto?
+
+•
+
+Términos Oficiales: ¿Se respetan términos de negocio y técnicos clave?
+
+•
+
+Claridad: ¿El lenguaje es claro y conciso, evitando ambigüedades en la
+descripción de objetivos?
+
+3. Estructura y Control
+•
+
+Metadatos Obligatorios: ¿El documento incluye en su sección inicial: Título,
+Versión, Autores, Roles, Fecha de Creación y Fecha de Última Revisión?
+
+•
+
+Nomenclatura de Archivo: ¿El archivo sigue el formato PROYECTO-TIPOCICLO_VERSION.ext?
+
+•
+
+Identificación de Requisitos: ¿Cada requerimiento funcional o no funcional
+posee un ID único para facilitar su seguimiento?
+
+•
+
+Diagramas Técnicos: ¿Todos los diagramas conceptuales o de arquitectura
+cumplen con el estándar UML 2.5?
+
+FASE DE ESTRATEGIA
+Criterios de Estrategia
+Propósito: El propósito fundamental de este artefacto consiste en seleccionar y definir la
+estrategia de desarrollo más adecuada para la construcción del sistema, asegurando que
+el proceso sea estructurado y cumpla con los requisitos de calidad establecidos por el
+equipo.
+Desarrollo del Producto en Ciclos: Se ha definido que el desarrollo del sistema se
+llevará a cabo mediante una estrategia de desarrollo incremental dividida en dos ciclos
+de trabajo. El primer ciclo se enfocará en la implementación de la arquitectura base, el
+modelo de datos relacional y las funcionalidades críticas. El segundo ciclo, se destinará
+a la integración del canal digital y el refinamiento de la experiencia de usuario. Esta
+división garantiza que al finalizar cada periodo se obtenga un producto de alta calidad,
+fácil de someter a pruebas de regresión y con capacidad de mejora continua conforme a
+la retroalimentación técnica.
+Identificación de Componentes Principales: Para asegurar un desarrollo modular bajo el
+patrón arquitectónico Modelo-Vista-Controlador (MVC), se han identificado cuatro
+componentes esenciales para el producto:
+•
+
+Gestión de Proveedores: Repositorio centralizado encargado del mantenimiento
+de la información de contacto, RUC y condiciones comerciales de las entidades
+de suministro.
+
+•
+
+Gestión de Productos: Catálogo unificado que administra el inventario físico y
+digital, permitiendo la categorización y visualización de artículos.
+
+•
+
+Gestión de Clientes: Registro integral de usuarios que interactúan en ambos
+canales de venta, permitiendo la trazabilidad de perfiles y la persistencia de
+datos fiscales.
+
+•
+
+Gestión de Facturación: Núcleo transaccional responsable de la generación de
+comprobantes legales, el cálculo atómico de impuestos y el registro de métodos
+de pago.
+
+•
+
+Gestión de Compras (Órdenes de Compra): Componente de abastecimiento
+encargado de formalizar las solicitudes a proveedores y verificar el ingreso de
+mercadería al sistema.
+
+•
+
+Gestión de Bodega: Módulo de control físico encargado del registro de
+movimientos (entradas/salidas), la ubicación de stock y la emisión de alertas de
+reabastecimiento.
+
+•
+
+Canal Digital (Carrito de Compras): Plataforma de intermediación para el cliente
+final que gestiona la acumulación temporal de productos, la sesión de compra y
+la integración con el proceso de checkout.
+
+Diseño Conceptual
+
+Matriz de Riesgos (TSPi Issue Tracking Log: Form ITL)
+
+Plan de configuración
+1. Definición de la Pila Tecnológica: Se ha seleccionado una infraestructura basada en
+software de código abierto con soporte para transaccionalidad compleja, asegurando la
+escalabilidad del sistema de ventas. Los componentes y sus versiones específicas son:
+•
+
+Lenguaje de Programación: Se utilizará PHP 8.4. Esta versión permite el uso de
+Property Hooks y Asymmetric Visibility, facilitando la creación de modelos de
+datos más limpios para los módulos de facturación e inventario.
+
+•
+
+Framework de Desarrollo: Se implementará Laravel 12.x. Se elige este
+framework por su robustez en el manejo de migraciones, Eloquent ORM y el
+motor de plantillas Blade, los cuales garantizan la arquitectura MVC solicitada.
+
+•
+
+Sistema de Gestión de Base de Datos Relaciona: Se empleará PostgreSQL 17.2.
+Aunque el plan inicial mencionaba MySQL, se opta por PostgreSQL debido a su
+superioridad en el manejo de integridad referencial, transacciones concurrentes y
+
+soporte nativo para datos tipo JSONB, lo cual es crítico para el historial del
+carrito de compras y auditorías de inventario.
+•
+
+Sistema de Gestión de Base de Datos En la nube: FireBase de Google para el
+manejo de daos de usuarios y productos para el carrito de compras.
+
+•
+
+Servidor Web y Entorno: Se utilizará Nginx 1.26 sobre contenedores Docker27.x
+asegurando que todos los desarrolladores trabajen en un entorno idéntico.
+
+2. Control de Versiones y Gestión de Código: Para mitigar el riesgo de pérdida o
+sobrescritura de archivos, se establece el uso obligatorio de Git 2.47 bajo la metodología
+Gitflow. El repositorio se estructurará de la siguiente manera:
+•
+
+Rama main: Contiene el código en estado de producción, debidamente
+etiquetado con versiones de línea base (tags).
+
+•
+
+Rama develop: Punto de integración para todas las funcionalidades terminadas.
+
+•
+
+Ramas feature/: Ramas temporales para el desarrollo de historias de usuario
+específicas (ej. feature/F5.1-crear-factura).
+
+3. Línea Base Técnica y Dependencias: El Administrador de Configuración será el
+encargado de gestionar las dependencias del proyecto mediante Composer 2.8. Se
+declaran librerías críticas para el primer ciclo:
+•
+
+DomPDF 3.0: Para la generación de comprobantes de venta en formato PDF.
+
+•
+
+Chart.js 4.4: Para la visualización de reportes financieros y tableros de control
+en tiempo real.
+
+•
+
+Laravel Breeze/Fortify: Para la gestión de autenticación segura de clientes y
+vendedores.
+
+4. Entorno de Calidad y Pruebas: Se implementará PHPUnit 11 para realizar pruebas
+unitarias sobre los procesos de cálculo de IVA y actualización de stock. Ningún
+
+elemento de configuración se considerará terminado si no supera las pruebas de
+cobertura mínima del 80%.
+STRAT (TPSi Strategy Form: Form STRAT)
+
+Lista de Verificación
+1. Verificación de Estándares de Documentación
+•
+
+Tipografía y Tamaño: ¿Todo el texto utiliza Times New Roman a 12 puntos?
+
+•
+
+Interlineado y Márgenes: ¿Se aplica interlineado doble (2.0) y márgenes de 2,54
+cm en todos los lados?
+
+•
+
+Alineación y Sangría: ¿El texto está alineado a la izquierda con una sangría de
+1,27 cm en la primera línea de cada párrafo?
+
+•
+
+Redacción: ¿Se utiliza un lenguaje impersonal (tercera persona) y los términos
+son consistentes con el Glosario?
+
+•
+
+Nomenclatura: ¿El archivo sigue el formato PROYECTO-TIPOCICLO_VERSION.ext?
+
+•
+
+Metadatos: ¿Contiene título, versión, autores, roles, fecha de creación y fecha de
+revisión?
+
+2. Criterios de Estrategia
+•
+
+Enfoque de Desarrollo: ¿Se define claramente el desarrollo del producto en
+ciclos?
+
+•
+
+Modularidad: ¿Se identifican los componentes principales (Inventario,
+Facturación, POS, Web) para asegurar que el sistema sea fácil de probar?
+
+•
+
+Calidad: ¿Se establece que el producto final de cada ciclo debe ser de alta
+calidad y fácil de mejorar?
+
+3. Diseño Conceptual y Estimados (Forma STRAT)
+•
+
+Análisis Funcional: ¿Se analizan las funciones generales que debe incluir cada
+componente modular?
+
+•
+
+Plan por Ciclos: ¿Se seleccionó del diseño conceptual un conjunto de funciones
+específicas para realizar en este ciclo?
+
+•
+
+Cálculo de Tamaño: ¿Se realizó un cálculo estimado de Líneas de Código (LOC)
+para cada función?
+
+•
+
+Estimado de Tiempo: ¿Se registró el número de horas necesarias para cada
+función de acuerdo al tamaño estimado?
+
+4. Identificación de Riesgos (Forma ITL)
+•
+
+Análisis de Equipo: ¿Cada miembro analizó el STRAT y sugirió posibles riesgos
+técnicos o de gestión?
+
+•
+
+Priorización: ¿Se ordenaron los riesgos de acuerdo a su grado de probabilidad e
+impacto en el calendario?
+
+•
+
+Mitigación: ¿Se discutieron formas de evitar o mitigar cada riesgo en la reunión
+semanal?
+
+5. Plan de Configuración
+•
+
+Mesa de Control: ¿Se definen los integrantes de la Mesa de Control de Cambios
+(MCC)?
+
+•
+
+Resguardo de Artefactos: ¿Se definen los documentos y versiones de código que
+serán protegidos?
+
+•
+
+Procedimiento: ¿Se describe detalladamente el procedimiento para la solicitud,
+evaluación y aprobación de cambios?
+
+FASE DE PLANEACIÓN
+SUMS (TSPi Size Summary: Form SUMS)
+
+FASE DE REQUERIMIENTOS
+1. Estándares de Mensajería: Este estándar regula la comunicación del sistema con el
+usuario para garantizar la visibilidad del estado del sistema y la prevención de errores.
+•
+
+Retroalimentación Inmediata: Toda acción de escritura (guardar, editar, eliminar)
+debe mostrar una notificación tipo "Toast" o alerta modal con el resultado de la
+operación.
+
+•
+
+Lenguaje del Sistema: Los mensajes deben ser claros, concisos y redactados en
+tercera persona, evitando tecnicismos innecesarios para el cliente final.
+
+•
+
+Prevención de Errores Críticos: Para acciones irreversibles o de alto impacto
+(como cobrar montos elevados o eliminar productos), se debe implementar
+obligatoriamente un cuadro de diálogo de confirmación.
+
+•
+
+Iconografía Universal: Se utilizarán iconos universales (carrito para compras,
+lupa para búsqueda, disquete para guardar) para asegurar que el usuario
+reconozca la acción antes de recordarla.
+
+2. Estándares de Codificación: Define las reglas técnicas para la implementación en
+PHP 8.4 y Laravel 12.x, asegurando la mantenibilidad del código.
+•
+
+Arquitectura Modular: El código debe seguir estrictamente el patrón ModeloVista-Controlador (MVC).
+
+•
+
+Nomenclatura de Variables y Clases:
+
+Clases y Controladores: Se utilizará PascalCase (ej. FacturacionController).
+Variables y Métodos: Se utilizará camelCase (ej. calcularIva).
+Tablas y Columnas: Se utilizará snake_case en minúsculas (ej. detalle_factura).
+•
+
+Lógica de Base de Datos: La lógica compleja y la integridad de datos deben
+residir en el servidor mediante Procedimientos Almacenados y Triggers para
+asegurar la consistencia transaccional.
+
+•
+
+Comentarios y Documentación: Cada método crítico debe incluir un bloque de
+comentario que explique su propósito, parámetros de entrada y valor de retorno.
+
+3. Estándares de Edición: Asegura la uniformidad de los documentos generados
+durante la fase de requerimientos y posteriores.
+
+•
+
+Identificación de Requerimientos: Todo requerimiento debe poseer un
+identificador único (ej. RF1 para Funcional, RNF1 para No Funcional) para
+asegurar la trazabilidad durante todo el ciclo de vida.
+
+•
+
+Formato de Texto: Se mantiene el uso de Times New Roman 12, interlineado 2.0
+y márgenes de 2,54 cm.
+
+•
+
+Diagramación UML: Todos los diagramas de Casos de Uso, Secuencia y Clases
+deben cumplir con el estándar UML 2.5 para asegurar la consistencia técnica.
+
+•
+
+Control de Versiones de Documentos: Cualquier edición en un documento
+aprobado requiere el incremento del número de versión en los metadatos y el
+registro del cambio en la bitácora de control de la configuración.
+
+Asignación de responsables
+Ciclo
+
+Actividad
+
+Responsable
+
+1
+
+F1 (gestión de
+
+Rodrigo
+
+proveedores)
+1
+
+F2 (gestión de productos)
+
+Naomy
+
+1
+
+F3 (gestión de clientes)
+
+Mateo
+
+2
+
+F4 (gestión de Facturas)
+
+Rodrigo
+
+1
+
+F5 (gestión de Compras)
+
+Gustavo
+
+2
+
+F6 (gestión de Bodega)
+
+Gustavo
+
+2
+
+F7 (Carrito de Compras)
+
+Mateo y Naomy
+
+Requerimientos Funcionales
+RF1: Gestión de Proveedores
+
+•
+
+RF1.1: El sistema permitirá la creación de nuevos proveedores mediante el
+registro de los siguientes datos: Razón Social, RUC, ubicación, número de
+teléfono, correo electrónico, número de celular, ciudad y dirección.
+
+•
+
+RF1.2: El sistema facilitará la actualización de los datos de proveedores
+existentes.
+
+•
+
+RF1.3: El sistema permitirá la desactivación o eliminación lógica de
+proveedores.
+
+•
+
+RF1.4: El sistema proporcionará búsquedas filtradas por parámetros específicos
+de proveedores.
+
+RF2: Gestión de Productos
+•
+
+RF2.1: El sistema permitirá el registro de productos incluyendo código, nombre
+y categoría.
+
+•
+
+RF2.2: El sistema facilitará la edición de atributos de los productos en el
+catálogo.
+
+•
+
+RF2.3: El sistema permitirá la eliminación lógica de productos que no posean
+transacciones asociadas.
+
+•
+
+RF2.4: El sistema ejecutará consultas de productos basadas en parámetros
+técnicos o de nombre.
+
+RF3: Gestión de Clientes
+•
+
+RF3.1: El sistema permitirá registrar nuevos clientes con sus datos fiscales.
+
+•
+
+RF3.2: El sistema facilitará la actualización de la información de contacto de los
+clientes.
+
+•
+
+RF3.3: El sistema permitirá la gestión de la baja de clientes en la base de datos.
+
+•
+
+RF3.4: El sistema ejecutará búsquedas de clientes por número de identificación
+o nombre.
+
+RF4: Gestión de Facturación
+•
+
+RF4.1: El sistema procesará la creación de facturas integrando datos de cliente y
+productos.
+
+•
+
+RF4.2: El sistema permitirá la actualización de estados de facturación (ej.
+Anulada).
+
+•
+
+RF4.3: El sistema ejecutará la anulación de documentos fiscales respetando la
+integridad de datos.
+
+•
+
+RF4.4: El sistema facilitará la recuperación de facturas mediante filtros de
+búsqueda avanzados.
+
+RF5: Gestión de Órdenes de Compra
+•
+
+RF5.1: El sistema permitirá la creación de órdenes de compra vinculadas a un
+proveedor.
+
+•
+
+RF5.2: El sistema facilitará la modificación de órdenes de compra en estado
+pendiente.
+
+•
+
+RF5.3: El sistema permitirá la anulación de órdenes de compra no procesadas.
+
+•
+
+RF5.4: El sistema proveerá consultas históricas de órdenes por parámetros de
+fecha o proveedor.
+
+RF6: Gestión de Bodega
+•
+
+RF6.1: El sistema permitirá el registro de ingresos y egresos físicos en bodega.
+
+•
+
+RF6.2: El sistema facilitará la visualización de los productos de existencias en el
+inventario.
+
+RF7: Gestión de Carrito de Compras
+
+•
+
+RF7.1: El sistema permitirá al cliente procesar la compra de los ítems
+seleccionados.
+
+•
+
+RF7.2: El sistema facilitará la edición de cantidades y productos dentro del
+carrito.
+
+•
+
+RF7.3: El sistema permitirá la cancelación total del proceso de compra en línea.
+
+•
+
+RF7.4: El sistema integrará la lógica de pago y cierre de la transacción digital.
+
+•
+
+RF7.5: El sistema gestionará la apertura y persistencia del carrito por sesión de
+usuario.
+
+Matriz de Trazabilidad de Requerimientos
+Regla de
+
+Requerimiento
+
+Caso de Uso
+
+Observaciones
+
+Negocio
+
+Funcional
+
+RN-PROV-01
+
+RF1.1
+
+CU Crear Proveedor
+
+Validación de RUC único
+
+RN-PROV-02
+
+RF1.3
+
+CU Eliminar
+
+Eliminación lógica
+
+Proveedor
+RN-PROV-03
+
+RF1.1 / RF1.2
+
+CU Crear /
+
+Campos obligatorios
+
+Actualizar Proveedor
+RN-PROV-04
+
+RF1.1
+
+CU Crear Proveedor
+
+Estado inicial activo
+
+RN-PROD-01
+
+RF2.1 / RF2.2
+
+CU Gestión de
+
+Acceso restringido a
+
+/ RF2.3 /
+
+Productos
+
+Administrador
+
+RF2.4
+
+RN-PROD-02
+
+RF2.1
+
+CU Crear Producto
+
+Unicidad por nombre y
+categoría
+
+RN-PROD-03
+
+RF2.1 / RF2.2
+
+CU Crear /
+
+Campos obligatorios
+
+Actualizar Producto
+RN-PROD-04
+
+RF2.1 / RF2.2
+
+CU Crear /
+
+Validación numérica
+
+Actualizar Producto
+RN-PROD-06
+
+RF2.2
+
+CU Actualizar
+
+Auditoría de cambios
+
+Producto
+RN-PROD-07
+
+RF2.3
+
+CU Eliminar
+
+Eliminación lógica
+
+Producto
+RN-AUT-01
+
+RF1 / RF2 /
+
+CU Acceso a
+
+RF3 / RF4 /
+
+Módulos
+
+RF5 / RF6
+
+Casos de uso:
+•
+
+Nivel General
+
+Autenticación obligatoria
+
+Siguiente nivel
+RF1: Gestión de proveedores
+
+Reglas de Negocio de Gestión de Proveedor
+•
+
+RN-AUT-01 Autenticación obligatoria del actor: Todo actor deberá iniciar
+sesión en el sistema con sus credenciales válidas antes de acceder al panel de
+control y al módulo de Gestión de Proveedores. Las operaciones de creación,
+
+actualización, desactivación, consulta o eliminación lógica solo podrán
+ejecutarse bajo una sesión autenticada y activa.
+•
+
+RN-PROV-01 Identificación Única: Todo proveedor debe poseer un Registro
+Único de Contribuyentes (RUC) válido y obligatorio de 13 dígitos. No se
+permiten registros duplicados de un mismo RUC en el sistema.
+
+•
+
+RN-PROV-02 Integridad Referencial: No se permite la eliminación física de un
+proveedor que posea órdenes de compra o registros transaccionales asociados.
+En tales casos, se debe proceder únicamente con la desactivación lógica
+(Cambio de estado).
+
+•
+
+RN-PROV-03 Consistencia de Datos: Los campos de Razón Social, Correo
+Electrónico y Teléfono son obligatorios. El correo electrónico debe cumplir con
+el formato estándar usuario@dominio.ext
+
+•
+
+RN-PROV-04 Estado por Defecto: Todo proveedor nuevo será registrado
+automáticamente con el estado "Activo" hasta que se procese una solicitud de
+desactivación.
+
+A detalle
+ID: RF1.1 Crear Proveedor
+Descripción: El administrador registra un nuevo proveedor en el sistema ingresando los
+datos requeridos. Antes de completar el registro, el sistema valida la información
+ingresada y verifica que no exista previamente el proveedor con el mismo RUC,
+garantizando la integridad de los datos.
+Actores: Administrador.
+C.U:
+
+Flujo Principal:
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de proveedores.
+3. El sistema muestra el listado de proveedores existentes.
+4. El actor selecciona la opción "Nuevo Proveedor".
+5. El sistema muestra el formulario de registro.
+6. El actor ingresa la Razón Social.
+7. El actor ingresa el RUC del proveedor.
+8. El actor marca la ubicación.
+9. El actor ingresa el número de teléfono.
+10. El actor ingresa el correo electrónico (Mail).
+11. El actor ingresa el celular.
+12. El actor selecciona la ciudad.
+13. El actor ingresa su dirección.
+14. El actor presiona el botón "Guardar". (FA1)
+15. El sistema valida los datos ingresados. (FA2 — E1)
+16. El sistema registra el proveedor en la base de datos. (FA3 — E2)
+17. El sistema redirige al listado de proveedores.
+
+18. El sistema refresca la vista y muestra el listado actualizado.
+19. Fin del caso de uso.
+Flujo Alterno:
+1. FA1 — Cancelar registro
+El actor presiona el botón “Cancelar”, el sistema descarta la información
+ingresada y retorna al listado de proveedores.
+2. FA2 — Datos ingresados erróneamente
+El sistema detecta que existen campos con valores incorrectos. El
+sistema muestra el mensaje correspondiente y permanece en el
+formulario para que el actor corrija los datos.
+3. FA3 — RUC duplicado
+El proveedor ya se encuentra registrado en el sistema, ver caso de uso
+F1.2 — Actualizar proveedor para modificar la información del
+proveedor existente.
+Excepciones:
+E1: Datos ingresados no válidos o con formato incorrecto; “No es posible registrar el
+proveedor. Revise los campos obligatorios y el formato de los datos ingresados.”
+E2: Existe un proveedor registrado con el mismo RUC; “El RUC ingresado ya se
+encuentra registrado en el sistema.”
+
+ID: RF1.2 Actualizar Proveedor
+Descripción: El administrador actualiza la información de un proveedor registrado en el
+sistema. Antes de completar la modificación, el sistema valida los datos ingresados y
+
+actualiza la información en la base de datos, garantizando la integridad de los datos
+almacenados.
+Actores: Administrador
+C.U:
+
+Flujo Principal:
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de proveedores.
+3. El sistema muestra el listado de proveedores existentes.
+4. El Actor selecciona el botón “Actualizar”
+5. El sistema muestra el formulario de actualización con los datos del
+proveedor seleccionado. (FA1)
+6. El Actor modifica uno o varios datos del proveedor.
+7. El Actor presiona el botón “Guardar Cambios”.
+8. El sistema valida los datos modificados. (FA2 — E1)
+9. El sistema actualiza la información del proveedor en la base de datos. (FA3
+— E2)
+10. El sistema redirige al listado de proveedores.
+11. El sistema consulta nuevamente los proveedores registrados.
+12. El sistema refresca la vista y muestra el listado actualizado.
+13. Fin del caso de uso.
+Flujo Alterno:
+
+4. FA1 — Cancelar registro
+El actor presiona el botón “Cancelar”, el sistema descarta la información
+ingresada y retorna al listado de proveedores.
+5. FA2 — Datos modificados erróneamente
+El sistema detecta que los datos ingresados contienen, valores con
+formato inválido, letras en campos numéricos, campos inconsistentes. El
+sistema muestra el mensaje correspondiente y permanece en el
+formulario para que el actor corrija los datos.
+6. FA3 — Error al actualizar proveedor
+Durante la actualización en la base de datos ocurre un error de
+persistencia o pérdida de conexión. El sistema muestra el mensaje
+correspondiente
+y no guarda los cambios realizados.
+Excepciones:
+E1: Datos modificados no válidos o con formato incorrecto; “No es posible actualizar el
+proveedor. Revise los campos obligatorios y el formato de los datos ingresados.”
+E2: Erro al actualizar la información del proveedor en la base de datos; “No fue posible
+actualizar la información del proveedor. Intente nuevamente o contacte al administrador
+del sistema.”
+
+ID: RF1.3 Eliminar Proveedor (Borrado Lógico)
+Descripción: El actor realiza la desactivación lógica de un proveedor del sistema.
+Actores: Administrador.
+
+C.U:
+
+Flujo Principal:
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de proveedores.
+3. El sistema muestra el listado de proveedores existentes.
+4. El actor presiona el botón "Confirmar" de la eliminación. (FA1)
+5. El sistema valida que el proveedor pueda ser eliminado. (FA2 — E1)
+6. El sistema realiza la eliminación lógica del proveedor, actualizando su estado a
+“Inactivo” en la base de datos. (FA3 — E2)
+7. El sistema redirige al listado de proveedor.
+8. El sistema consulta nuevamente los proveedores registrados.
+9. El sistema refresca la vista y muestra el listado actualizado.
+10. Fin del caso de uso.
+Flujo Alterno:
+•
+
+FA1 — Cancelar registro
+El actor presiona el botón “Cancelar”, el sistema descarta la información
+ingresada y retorna al listado de proveedores.
+
+•
+
+FA2 — El proveedor no puede ser eliminado
+
+El sistema detecta que el proveedor: tiene registros asociados en otros módulos o
+depende de transacciones activas. El sistema muestra el mensaje correspondiente
+e impide la eliminación del proveedor.
+•
+
+FA3 — Error al eliminar proveedor
+Durante la eliminación en la base de datos ocurre un error en la operación de
+borrado. El sistema muestra el mensaje correspondiente y no elimina el registro.
+
+Excepciones:
+E1: El proveedor no puede ser eliminado por registros asociados; “No es posible
+eliminar el proveedor debido a que posee información relacionada en otros módulos del
+sistema.”
+E2: Error al eliminar el proveedor en la base de datos; “No fue posible eliminar el
+proveedor. Intente nuevamente o contacte al administrador del sistema.”
+
+ID: RF1.4 Consultar Por parámetros
+Descripción: El administrador realiza una consulta de proveedores aplicando parámetros
+de búsqueda. El sistema procesa los criterios ingresados, consulta la base de datos y
+presenta los resultados que coinciden con los parámetros especificados.
+Actores: Administrador.
+C.U:
+
+Flujo Principal:
+
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de proveedores.
+3. El sistema muestra el listado de proveedores existentes.
+4. El actor ingresa el Parámetros de búsqueda.
+5. El actor presiona el botón de “Buscar”.
+6. El sistema consulta la base de datos con los criterios especificados. (FA1 — E1)
+7. El sistema presenta la lista de proveedores que coinciden con los parámetros.
+(FA2)
+8. Fin del caso de uso.
+Flujo Alterno:
+7. FA1 — Ningún proveedor coincide con los parámetros
+El sistema no encuentra registros que coincidan con los criterios
+ingresados.
+El sistema muestra un mensaje informativo indicando que no existen
+proveedores que cumplan con los parámetros de búsqueda
+y permanece en la vista de consulta.
+8. FA2 — Parámetros de búsqueda vacíos
+El actor presiona el botón “Buscar” sin haber ingresado parámetros de
+búsqueda. El sistema muestra un mensaje indicando que debe ingresar al
+menos un criterio para realizar la consulta y permanece en el formulario
+para completar la información.
+Excepciones:
+
+E1: No existen resultados que coincidan con los parámetros ingresados; “No se
+encontraron proveedores que coincidan con los parámetros de búsqueda ingresados.”
+
+Siguiente nivel
+RF2: Gestión de productos
+
+Reglas de Negocio – Gestión de Productos
+•
+
+RN-AUT-01 Autenticación obligatoria del actor: Todo actor deberá iniciar
+sesión en el sistema con sus credenciales válidas antes de acceder al panel de
+control y al módulo de Gestión de Productos. Las operaciones de creación,
+actualización, desactivación, consulta o eliminación lógica solo podrán
+ejecutarse bajo una sesión autenticada y activa.
+
+•
+
+RN-PROD-01: Acceso al Módulo de Gestión de Productos
+Solo los usuarios con rol Administrador pueden acceder al módulo de Gestión de
+Productos y ejecutar acciones de creación, actualización, eliminación o consulta
+de productos.
+
+•
+
+RN-PROD-02: Unicidad del Producto
+
+No se permite registrar productos con nombre duplicado dentro de la misma categoría.
+El sistema debe validar esta condición antes de confirmar el registro.
+•
+
+RN-PROD-03: Campos Obligatorios del Producto
+
+Todo producto debe contar obligatoriamente con:
+Nombre, Categoría, Precio, Stock. Si alguno de estos campos no es ingresado, el
+sistema no permitirá completar la operación.
+•
+
+RN-PROD-04: Validación de Valores Numéricos
+
+Los campos precio y stock deben contener únicamente valores numéricos positivos. El
+sistema debe impedir el registro si se ingresan valores inválidos.
+•
+
+RN-PROD-05: Auditoría básica
+
+Toda modificación debe registrar: fecha/hora de modificación y usuario (administrador)
+que realizó el cambio.
+•
+
+RN-PROD-06: Restricción por dependencias
+
+No se permite eliminar productos que estén asociados a pedidos, facturas u otros
+registros históricos. En estos casos, el producto debe marcarse como inactivo.
+
+A detalle
+ID: RF2.1 Crear productos
+Descripción: El caso de uso permite al Administrador registrar un nuevo producto en el
+sistema mediante el ingreso de sus datos en el formulario de creación. Una vez
+confirmado el registro, el sistema almacena la información y actualiza el listado de
+productos.
+Actores: Administrador
+Caso de uso:
+
+Flujo Principal:
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de productos.
+3. El sistema muestra el listado de productos existentes.
+4. El actor selecciona la opción "Nuevo Producto".
+5. El sistema muestra el formulario de registro.
+6. El actor ingresa el nombre.
+7. El actor ingresa la categoría.
+8. El actor marca la imagen.
+9. El actor ingresa la unidad de medida de venta.
+10. El actor ingresa la unidad de medida de compra.
+11. El actor ingresa el valor de compra.
+12. El actor ingresa el valor de venta.
+13. El actor ingresa stock inicial.
+14. El actor presiona el botón "Guardar". (FA1)
+15. El sistema valida los datos ingresados. (FA2 — E1)
+16. El sistema registra el producto en la base de datos. (FA3 — E2)
+17. El sistema redirige al listado de productos.
+
+18. El sistema refresca la vista y muestra el listado actualizado.
+19. Fin del caso de uso.
+Nota: el refresco ocurre porque el sistema vuelve a consultar el modelo y reconstruye la
+vista del listado
+Flujo Alterno:
+•
+
+FA1 — Cancelar registro
+El actor presiona el botón “Cancelar”, el sistema descarta la información
+ingresada y retorna al listado de productos.
+
+•
+
+FA2 — Datos ingresados erróneamente
+El sistema detecta que los datos contienen: formatos inválidos, valores
+inconsistentes, letras en campos numéricos o campos obligatorios incompletos.
+El sistema muestra el mensaje correspondiente y permanece en el formulario
+para corrección.
+
+•
+
+FA3 — Nombre duplicado
+El sistema detecta que existe un producto registrado con el mismo nombre
+ingresado. El sistema muestra un mensaje informativo y no permite registrar el
+producto duplicado.
+
+Excepciones:
+E1: Datos ingresados no válidos o con formato incorrecto; “No es posible registrar el
+producto. Revise los campos obligatorios y el formato de los datos ingresados.”
+E2: Ya existe un producto registrado con el mismo nombre; “El nombre del producto
+ingresado ya se encuentra registrado en el sistema.”
+
+ID: RF2.2 Actualizar productos
+Descripción: Permite al administrador actualizar los datos de un producto existente
+desde el módulo de Gestión de Productos.
+Actores: Administrador
+Caso de uso:
+
+Flujo Principal:
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de productos.
+3. El sistema muestra el listado de productos existentes.
+4. El Actor selecciona el botón “Actualizar”
+5. El sistema muestra el formulario de actualización con los datos del
+producto seleccionado. (FA1)
+6. El Actor modifica uno o varios datos del producto.
+7. El Actor presiona el botón “Guardar Cambios”.
+8. El sistema valida los datos modificados. (FA2 — E1)
+9. El sistema actualiza la información del producto en la base de datos.
+(FA3 — E2)
+10. El sistema redirige al listado de productos.
+11. El sistema consulta nuevamente los productos registrados.
+
+12. El sistema refresca la vista y muestra el listado actualizado.
+13. Fin del caso de uso.
+Flujo Alterno:
+•
+
+FA1 — Cancelar registro
+El actor presiona el botón “Cancelar”, el sistema descarta la información
+ingresada y retorna al listado de productos.
+
+•
+
+FA2 — Datos modificados erróneamente
+El sistema detecta que los datos contienen: valores inválidos, formatos
+incorrectos o datos inconsistentes. El sistema muestra el mensaje
+correspondiente y permanece en el formulario para corrección.
+
+•
+
+FA3 — Nombre de producto duplicado
+Durante la actualización, el sistema detecta
+que ya existe otro producto registrado con el mismo nombre. El sistema muestra
+el mensaje informativo y no guarda los cambios realizados.
+
+Excepciones:
+E1: Datos modificados no válidos o con formato incorrecto; “No es posible actualizar el
+producto. Revise los campos obligatorios y el formato de los datos ingresados.”
+E2: Ya existe un producto registrado con el mismo nombre; “El nombre del producto
+ingresado ya se encuentra registrado en el sistema.”
+
+ID: RF2.3 Eliminar productos (Borrado Lógico)
+Descripción: El caso de uso permite al administrador eliminar un producto del sistema,
+removiendo el registro correspondiente y actualizando el listado de productos. Antes de
+
+eliminarlo, el sistema valida que el producto pueda ser eliminado. La eliminación
+corresponde a un borrado lógico, preservando la información histórica del producto.
+Actores: Administrador
+Caso de uso:
+
+Flujo Principal:
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de productos.
+3. El sistema muestra el listado de productos existentes.
+4. El actor presiona el botón "Confirmar" de la eliminación. (FA1)
+5. El sistema valida que el producto pueda ser eliminado. (FA2 — E1)
+6. El sistema realiza la eliminación lógica del producto, actualizando su estado a
+“Inactivo” en la base de datos. (FA3 — E2)
+7. El sistema redirige al listado de producto.
+8. El sistema consulta nuevamente los productos registrados.
+9. El sistema refresca la vista y muestra el listado actualizado.
+10. Fin del caso de uso.
+Flujo Alterno:
+•
+
+FA1 — Cancelar registro:
+
+El actor presiona el botón “Cancelar”, el sistema descarta la información
+ingresada y retorna al listado de productos.
+•
+
+FA2 — El producto no puede ser eliminado
+El sistema detecta que el producto: tiene movimientos registrados, está asociado
+a compras o ventas o depende de transacciones activas. El sistema muestra el
+mensaje correspondiente y no permite la eliminación del producto.
+
+•
+
+FA3 — Error al eliminar el producto
+Durante la eliminación en la base de datos ocurre un error en la operación de
+borrado. El sistema muestra el mensaje correspondiente y no elimina el registro.
+
+Excepciones:
+E1: El producto no puede ser eliminado por registros asociados; “No es posible eliminar
+el producto debido a que posee información relacionada en otros módulos del sistema.”
+E2: Error al eliminar el producto en la base de datos; “No fue posible eliminar el
+producto. Intente nuevamente o contacte al administrador del sistema.”
+
+ID: RF2.4 Consulta por Parámetros
+Descripción: El administrador realiza una consulta de productos aplicando parámetros
+de búsqueda. El sistema procesa los criterios ingresados, consulta la base de datos y
+presenta los resultados que coinciden con los parámetros especificados.
+Actores: Administrador
+Caso de uso:
+
+Flujo Principal:
+1. El sistema muestra el Panel de control.
+2. El actor presiona el botón “Ver módulo” de productos.
+3. El sistema muestra el listado de productos existentes.
+4. El actor ingresa el Parámetros de búsqueda.
+5. El actor presiona el botón de “Buscar”.
+6. El sistema consulta la base de datos con los criterios especificados. (FA1 — E1)
+7. El sistema presenta la lista de productos que coinciden con los parámetros.
+(FA2)
+8. Fin del caso de uso.
+Flujo Alterno:
+•
+
+FA1 — Ningún producto coincide con los parámetros
+El sistema no encuentra registros que coincidan con los criterios ingresados. El
+sistema muestra un mensaje informativo indicando que no existen productos que
+cumplan con los parámetros de búsqueda y permanece en la vista de consulta.
+
+•
+
+FA2 — Parámetros de búsqueda vacíos
+El actor presiona el botón “Buscar” sin ingresar parámetros. El sistema muestra
+un mensaje indicando que debe ingresar al menos un criterio para realizar la
+consulta y permanece en el formulario para completar la información.
+
+Excepciones:
+E1: No existen productos que coincidan con los parámetros ingresados; “No se
+encontraron productos que coincidan con los parámetros de búsqueda ingresados.”
+
+Siguiente nivel
+RF3: Gestión de Clientes
+
+Reglas de negocio
+•
+
+RN-PROV-01 Identificación obligatoria del cliente
+Todo cliente debe registrar una identificación única válida (cédula o RUC, según
+corresponda) para poder ser dado de alta en el sistema de clientes.
+
+•
+
+RN-PROV-02 Datos mínimos obligatorios
+Para considerar a un cliente como “activo” es obligatorio registrar, como
+mínimo: nombres y apellidos o razón social, identificación, teléfono de contacto
+y correo electrónico principal.
+
+•
+
+RN-PROV-03 Responsabilidad del trámite
+Cada alta o actualización de cliente debe quedar asociada a un asesor comercial
+responsable, quien es el encargado de completar y cerrar el proceso de gestión
+de cliente.
+
+•
+
+RN-PROV-04 Estado del cliente
+El cliente solo podrá participar en procesos de venta y facturación si su estado es
+
+“ACTIVO”. Los clientes con datos incompletos o inconsistentes deberán
+mantenerse en estado “INACTIVO” hasta que se corrija la información.
+A detalle
+ID: F6.1 Crear cliente
+Descripción: Este caso de uso permite al Administrador crear un nuevo cliente en el
+sistema, registrando su identificación y datos básicos para que pueda ser utilizado
+posteriormente en procesos de facturación, órdenes de compra y otros módulos
+relacionados.
+Actores: Administrador
+C.U:
+
+Flujo principal:
+1. El administrador selecciona la opción Gestión de Clientes en el menú principal.
+2. El sistema muestra la lista de clientes registrados y las acciones disponibles
+sobre la lista.
+3. El administrador selecciona la acción “Nuevo cliente”.
+4. El sistema muestra la ventana de registro de cliente con los campos vacíos.
+5. El administrador ingresa la identificación del cliente.
+6. El sistema verifica que la identificación no exista en la base de datos de clientes.
+
+7. El sistema habilita los campos para completar los datos personales y de contacto
+del cliente.
+8. El administrador ingresa nombres, apellidos, teléfono, correo, dirección y demás
+datos requeridos.
+9. El administrador selecciona la opción Guardar.
+10. El sistema registra el nuevo cliente en la base de datos con estado ACTIVO.
+11. El sistema actualiza la lista de todos los clientes.
+Flujo alterno:
+A1. Cliente con identificación duplicada
+A1.1 El sistema informa mediante un mensaje que ya existe un cliente con la
+identificación ingresada.
+A1.2 El sistema sugiere revisar el caso de uso F6.2 Actualizar cliente o F6.3 Eliminar
+cliente.
+A1.3 El caso de uso finaliza sin crear un nuevo registro.
+Excepciones:
+Error de conexión o disponibilidad con la base de datos durante el registro del cliente.
+•
+
+Error interno del sistema al intentar guardar la información del cliente.
+
+•
+
+Inconsistencia de datos detectada durante la validación (formato inválido o datos
+obligatorios incompletos).
+
+ID: F6.2 Actualizar cliente
+
+Descripción: Este caso de uso permite al Administrador actualizar los datos de un
+cliente existente, manteniendo la identificación como dato no editable para preservar la
+trazabilidad del registro.
+Actores: Administrador
+C.U.:
+
+Flujo principal:
+1. El administrador selecciona la opción Gestión de Clientes en el menú principal.
+2. El sistema muestra la lista de clientes registrados.
+3. El administrador selecciona un cliente de la lista y elige la acción “Editar”.
+4. El sistema muestra la ventana de actualización de cliente con los datos actuales
+del registro.
+5. El administrador modifica los campos permitidos (por ejemplo, nombres,
+apellidos, teléfono, correo, dirección, tipo de cliente, estado).
+6. El administrador selecciona la opción Guardar cambios.
+7. El sistema valida que los campos obligatorios estén completos y en el formato
+correcto.
+8. El sistema actualiza la información del cliente en la base de datos.
+9. El sistema regresa a la lista de clientes actualizada.
+
+Flujo alterno:
+A1.1 El sistema informa que el cliente no se encuentra disponible para edición.
+A1.2 El sistema actualiza la lista de clientes y el caso de uso finaliza sin realizar
+cambios.
+Excepciones:
+•
+
+Código: Err1
+Motivo: Desconexión a la base de datos
+Mensaje al usuario: No se pudo completar la actualización. Contacte al
+administrador del sistema.
+
+•
+
+Código: Err2
+Motivo: Error interno al actualizar el registro
+Mensaje al usuario: Ocurrió un error al actualizar la información del cliente.
+Intente nuevamente o contacte al administrador del sistema.
+
+•
+
+Código: Err4
+Motivo: Cliente no encontrado al intentar actualizar
+Mensaje al usuario: No se encontró un cliente con la información seleccionada.
+Verifique los datos y vuelva a intentar.
+
+ID: F6.3 Eliminar cliente
+Descripción: Este caso de uso permite al Administrador eliminar lógicamente a un
+cliente del sistema, marcándolo como inactivo para que no pueda ser utilizado en
+
+nuevas transacciones, pero manteniendo su información para efectos de historial y
+auditoría.
+Actores: Administrador
+C.U.:
+
+Flujo principal:
+1. El administrador selecciona la opción Gestión de Clientes en el menú principal.
+2. El sistema muestra la lista de clientes registrados.
+3. El administrador selecciona un cliente de la lista y elige la acción “Eliminar”.
+4. El administrador confirma la eliminación lógica del cliente.
+5. El sistema actualiza la lista de clientes.
+Flujos alternos:
+A1.1 El sistema cancela la operación y mantiene el estado actual del cliente.
+A1.2 El caso de uso finaliza regresando a la lista de clientes sin cambios.
+A2.1 El sistema muestra un mensaje indicando que el cliente ya se encuentra inactivo.
+A2.2 El caso de uso finaliza sin realizar cambios.
+Excepciones:
+•
+
+Código: Err1
+Motivo: Desconexión a la base de datos
+
+Mensaje al usuario: No se pudo completar la eliminación del cliente. Contacte
+al administrador del sistema.
+•
+
+Código: Err2
+Motivo: Error interno al actualizar el estado del cliente
+Mensaje al usuario: Ocurrió un error al cambiar el estado del cliente. Intente
+nuevamente o contacte al administrador del sistema.
+
+•
+
+Código: Err4
+Motivo: Cliente no encontrado al intentar eliminar
+Mensaje al usuario: No se encontró un cliente con la información seleccionada.
+Verifique los datos o actualice la lista.
+
+ID: F6.4 Consulta por parámetro de clientes
+Descripción: Este caso de uso permite al Administrador consultar información de
+clientes filtrando por un parámetro específico (por ejemplo identificación, nombre,
+apellido o correo), utilizando la pantalla de Gestión de Clientes como punto de entrada.
+Actores: Administrador
+C.U:
+
+Flujo principal:
+1. El administrador selecciona la opción Gestión de Clientes en el menú principal.
+2. El sistema muestra la lista general de clientes registrados.
+
+3. El administrador selecciona el tipo de parámetro de búsqueda (identificación,
+nombre, apellido, correo, estado, etc.).
+4. El administrador ingresa el valor del parámetro en el campo de búsqueda.
+5. El administrador selecciona la opción Buscar.
+6. El sistema valida que se haya ingresado al menos un parámetro de búsqueda.
+7. El sistema ejecuta la consulta aplicando el filtro indicado sobre la base de datos
+de clientes.
+8. El sistema actualiza la lista y muestra únicamente los clientes que cumplen con
+el parámetro de búsqueda.
+Flujo alterno:
+A1.1 El sistema muestra un mensaje indicando que no se encontraron clientes con el
+criterio ingresado.
+A1.2 El sistema mantiene la pantalla de Gestión de Clientes mostrando la lista vacía,
+pero conserva el parámetro de búsqueda para que pueda ser ajustado.
+A1.3 El caso de uso continúa en el paso 3 si el administrador desea realizar una nueva
+búsqueda.
+Excepciones:
+•
+
+Código: Err1
+Motivo: Desconexión a la base de datos
+Mensaje al usuario: No se pudo completar la consulta de clientes. Contacte al
+administrador del sistema.
+
+•
+
+Código: Err2
+Motivo: Error interno al ejecutar la búsqueda
+
+Mensaje al usuario: Ocurrió un error al procesar la consulta de clientes. Intente
+nuevamente o contacte al administrador del sistema.
+•
+
+Código: Err3
+Motivo: Parámetro de búsqueda no válido o vacío
+Mensaje al usuario: El parámetro de búsqueda ingresado no es válido o está
+vacío. Verifique la información e intente nuevamente.
+
+Siguiente nivel
+RF4: Gestión de Compras
+
+Detalle
+ID: Crear Orden de Compra
+Descripción: El caso de uso Crear Orden de Compra permite al Administrador registrar
+una nueva orden de compra en el sistema. El sistema solicita la información básica de la
+orden, como proveedor, fecha y productos a adquirir. Antes de registrar la orden, el
+sistema valida que los datos ingresados estén completos y sean coherentes. Si todo es
+correcto, la orden de compra se almacena y queda disponible para su posterior gestión.
+Actores: Administrador
+
+CU:
+
+Flujo Principal:
+1. El actor ingresa a la sección “Compras” desde el menú principal.
+2. El sistema muestra la opción “Crear Orden de Compra”.
+3. El actor selecciona la opción “Crear Orden de Compra”.
+4. El sistema presenta el formulario de registro de la orden.
+5. El actor selecciona el proveedor.
+6. El actor ingresa los productos y las cantidades a comprar.
+7. El actor Guarda el registro de la orden.
+8. El sistema valida la información ingresada.
+Flujo Alterno:
+8.1 Si la información ingresada es incorrecta o incompleta:
+8.2 El sistema solicita la corrección de la información.
+8.3 El flujo retorna al formulario de registro.
+Excepciones:
+•
+
+Proveedor no seleccionado.
+
+•
+
+Lista de productos vacía.
+
+•
+
+Error de conexión con la base de datos.
+
+ID: Modificar Orden de Compra
+Descripción: El caso de uso Modificar Orden de Compra permite al Administrador
+actualizar la información de una orden de compra previamente registrada. El sistema
+muestra los datos actuales de la orden y permite su edición. Una vez modificada, el
+sistema valida los cambios y guarda la información actualizada.
+Actores: Administrador
+CU:
+
+Flujo Principal:
+1. El actor ingresa a la sección “Compras”.
+2. El sistema muestra la opción “Buscar Orden de Compra”
+3. El actor ingresa un criterio de búsqueda.
+4. El sistema localiza la orden de compra.
+5. El sistema presenta los datos de la orden y habilita la opción de modificación.
+6. El actor edita la información necesaria.
+7. El actor confirma los cambios.
+8. El sistema valida la información modificada.
+9. El sistema guarda los cambios realizados.
+Flujo Alterno:
+
+4.1 Si la orden no existe:
+4.2 El sistema permite realizar una nueva búsqueda.
+Excepciones:
+•
+
+Error de conexión.
+
+•
+
+Pérdida de sesión del usuario.
+
+ID: Anular Orden de Compra
+Descripción: El caso de uso Anular Orden de Compra permite al Administrador anular
+una orden de compra registrada en el sistema. El sistema solicita confirmación antes de
+realizar la anulación y registra el cambio para mantener la trazabilidad del proceso.
+Actores: Administrador
+CU:
+
+Flujo Principal:
+1. El actor ingresa a la sección “Compras”.
+2. El sistema muestra la opción “Buscar Orden de Compra”.
+3. El actor ingresa un criterio de búsqueda.
+4. El sistema presenta la orden de compra encontrada.
+5. El sistema habilita la opción “Anular Orden de Compra”.
+6. El actor selecciona la opción de anulación.
+
+7. El sistema solicita confirmación de la acción.
+8. El actor confirma la anulación.
+9. El sistema anula la orden de compra.
+Flujos Alternos:
+Cancelación de anulación:
+8.1 Si el actor cancela la confirmación, el sistema no realiza cambios y retorna al detalle
+de la orden.
+Excepciones:
+•
+
+Error de conexión.
+
+•
+
+Pérdida de sesión.
+
+ID: Consultar Orden de Compra
+Descripción: El caso de uso Consultar Orden de Compra permite al Administrador
+buscar y visualizar órdenes de compra registradas mediante una consulta por parámetro.
+El proceso se inicia desde la pantalla de gestión, donde el actor ingresa el criterio de
+búsqueda para acceder a la información requerida.
+Actores: Administrador
+CU:
+
+Flujo Principal:
+1. El actor ingresa a la sección “Compras”.
+2. El sistema muestra la opción “Consultar Orden de Compra”
+3. El sistema solicita un criterio de búsqueda.
+4. El actor ingresa el criterio y confirma la consulta.
+5. El sistema realiza la búsqueda de la orden de compra.
+6. El sistema presenta la información de la orden encontrada.
+Flujo Alterno:
+5.1 Si no se encuentran resultados:
+5.2 El sistema permite realizar una nueva búsqueda.
+Excepciones:
+•
+
+Criterio de búsqueda vacío o inválido.
+
+•
+
+Error de conexión.
+
+•
+
+Pérdida de sesión.
+
+Requerimientos No Funcionales
+Definiciones
+•
+
+Usabilidad (Interacción Humano-Computador): Se define como el grado en que
+un producto o sistema puede ser utilizado por usuarios específicos para lograr
+objetivos determinados con efectividad, eficiencia y satisfacción en un contexto
+de uso concreto. En el ámbito de la IHC, busca minimizar la carga cognitiva del
+
+usuario y la curva de aprendizaje mediante interfaces intuitivas y
+retroalimentación constante.
+•
+
+Rendimiento (Base de Datos): Es la medida de la capacidad del sistema para
+procesar solicitudes y realizar transacciones dentro de intervalos de tiempo
+aceptables bajo condiciones de carga específicas. Se centra en la optimización
+del motor de base de datos (PostgreSQL 17.2) para garantizar respuestas rápidas
+en consultas CRUD y mantener la consistencia de los datos ante operaciones
+concurrentes.
+
+•
+
+Seguridad: Es el conjunto de medidas y protocolos destinados a garantizar la
+confidencialidad, integridad y disponibilidad de la información. Implica proteger
+el sistema frente a accesos no autorizados, asegurar que las transacciones sean
+inmutables una vez finalizadas y prevenir ataques comunes mediante técnicas de
+cifrado y validación de datos en el servidor.
+
+Clasificación de Sommerville – Kotonya
+
+Requerimientos NO Funcionales del Producto
+RNF1 – Usabilidad
+•
+
+Definición: Grado en que el sistema puede ser utilizado por usuarios finales de
+manera eficiente, intuitiva y satisfactoria, minimizando errores y la curva de
+aprendizaje.
+
+•
+
+Accesibilidad: El sistema debe cumplir con las pautas WCAG 2.2 para
+accesibilidad web.
+
+•
+
+Retroalimentación: Todas las acciones críticas deben mostrar retroalimentación
+inmediata mediante Toast o alertas modales.
+
+•
+
+Consistencia: La navegación debe ser consistente entre POS y canal digital,
+utilizando iconografía universal.
+
+•
+
+Eficiencia: El usuario debe poder completar una acción principal (venta,
+registro, búsqueda) en un máximo de 3 pasos.
+
+RNF2 – Rendimiento
+•
+
+Definición: Capacidad del sistema para responder de forma rápida y eficiente
+ante operaciones concurrentes, garantizando tiempos de respuesta aceptables y
+consistencia de datos.
+
+•
+
+Tiempo de Respuesta: Las consultas CRUD deben ejecutarse en un tiempo
+máximo de 2 segundos bajo carga normal.
+
+•
+
+Atomicidad: Las transacciones críticas (facturación, actualización de stock,
+carrito) deben ser atómicas y consistentes.
+
+•
+
+Concurrencia: La base de datos PostgreSQL 17.2 debe manejar concurrencia
+mediante control transaccional y bloqueos adecuados.
+
+•
+
+Optimización: Los procesos repetitivos deben optimizarse mediante
+procedimientos almacenados y triggers.
+
+RNF3 – Seguridad
+•
+
+Definición: Garantiza la protección de la información frente a accesos no
+autorizados, pérdidas de datos y modificaciones indebidas.
+
+•
+
+Acceso: El acceso debe gestionarse mediante autenticación y autorización por
+roles (Administrador, Vendedor, Cliente).
+
+•
+
+Cifrado: Las credenciales deben almacenarse utilizando hash seguro
+(Bcrypt/Argon2) provisto por Laravel.
+
+•
+
+Auditoría: Las operaciones críticas deben quedar registradas mediante auditoría
+básica (usuario, fecha y acción).
+
+•
+
+Protección: El sistema debe prevenir inyecciones SQL mediante el uso de ORM
+Eloquent y validaciones del lado del servidor.
+
+PLAN DE PRUEBAS DEL SISTEMA
+RF1: Gestión proveedores
+
+RF2: Gestión productos
+
+FASE DE DISEÑO
+Definiciones de Arquitectura de Software
+Arquitectura en 3 Capas: Es un patrón de diseño que organiza el sistema en tres
+niveles lógicos independientes: la capa de presentación (interfaz de usuario), la capa de
+negocio (lógica del sistema) y la capa de datos (persistencia en la base de datos). Esta
+separación permite que cada nivel se pueda desarrollar, escalar y mantener de forma
+aislada, mejorando la seguridad y la organización del código.
+Arquitectura Cliente-Servidor: Es un modelo de diseño de software en el que las
+tareas se reparten entre los proveedores de recursos o servicios, llamados servidores, y
+los demandantes, llamados clientes. En este proyecto, el cliente es el navegador web
+(donde reside el POS y el E-commerce) y el servidor es el entorno con PHP 8.4 y
+PostgreSQL 17.2 que procesa las solicitudes.
+Arquitectura Modelo-Vista-Controlador (MVC): Es un patrón de arquitectura que
+separa la lógica de datos (Modelo), la interfaz de usuario (Vista) y la gestión de
+peticiones (Controlador). El Modelo gestiona la información y las reglas de negocio, la
+Vista presenta los datos al usuario mediante plantillas Blade, y el Controlador actúa
+como intermediario procesando las entradas del usuario para actualizar el modelo o
+cambiar la vista.
+
+Justificación de la Elección de MVC
+El equipo ha seleccionado el patrón Modelo-Vista-Controlador (MVC) para el
+desarrollo del Sistema de Venta Híbrido por las siguientes razones técnicas y
+estratégicas:
+•
+
+Desarrollo Modular y Escalabilidad: Esta arquitectura permite asegurar un
+desarrollo modular del producto, facilitando la identificación de los siete
+componentes esenciales (Proveedores, Productos, Clientes, Facturación,
+Compras, Bodega y Carrito). Esto es crítico para integrar eficazmente una
+plataforma de E-commerce con un Punto de Venta (POS).
+
+•
+
+Mantenibilidad del Código: Al separar estrictamente la lógica de negocio de la
+interfaz, el sistema es más fácil de mantener y actualizar. Por ejemplo, se pueden
+realizar cambios en el motor de base de datos PostgreSQL 17.2 (Modelo) sin
+afectar el diseño visual de las plantillas Blade (Vista).
+
+•
+
+Integridad y Consistencia: El uso de MVC permite delegar la lógica compleja y
+la integridad de datos al servidor mediante Procedimientos Almacenados y
+Triggers, garantizando la consistencia transaccional requerida en procesos
+críticos como la facturación y el control de inventarios.
+
+•
+
+Estándar de Calidad Industrial: La implementación bajo el framework Laravel
+12.x obliga al equipo a seguir este patrón, lo cual garantiza que el producto final
+sea útil, esté correctamente documentado y cumpla con los criterios de calidad y
+seguridad de la ingeniería de software moderna.
+
+Equivalencia de Paquetes en Laravel
+La distribución técnica se organiza de la siguiente manera:
+
+•
+
+Paquete GUI (Presentación Layer): Compuesto por los Controladores y las
+Vistas Blade. Es la interfaz que recibe las peticiones y muestra los resultados.
+
+•
+
+Paquete DP (Domain Package): Compuesto por los Modelos (Entities) y las
+Validaciones (Requests). Contiene las reglas de negocio, atributos y relaciones
+entre objetos.
+
+•
+
+Paquete MD (Data Manager): En Laravel, este paquete es gestionado por
+Eloquent ORM. Sin embargo, para efectos de diseño, se representa mediante los
+métodos de persistencia y las migraciones que conectan con PostgreSQL 17.2.
+
+Diagrama de Clases
+
+Diagramas de Secuencias
+RF1: Gestión de Proveedores
+R1.1 Crear proveedores
+
+R1.2 Actualizar proveedores
+
+R1.3 Eliminar proveedores
+
+R1.4 Consulta por parámetros
+
+RF2: Gestión de Productos
+
+Gestión de Clientes
+
+Gestión de Compras
+
+Diagrama de Actividades
+
+Plan de pruebas de integración
+Plan de Interacción por Hilos
+Definición: El plan de interacción por hilos describe cómo el sistema gestiona procesos
+concurrentes para permitir múltiples operaciones simultáneas sin afectar la integridad ni
+el rendimiento del sistema.
+Parámetros asociados al proyecto
+•
+
+El sistema debe permitir ventas concurrentes desde POS y E-commerce sin
+inconsistencias de stock.
+
+•
+
+Las transacciones de facturación y bodega deben ejecutarse bajo control
+transaccional ACID.
+
+•
+
+PostgreSQL debe manejar la concurrencia mediante bloqueos y niveles de
+aislamiento adecuados.
+
+•
+
+Las operaciones críticas deben ejecutarse de forma atómica, evitando
+condiciones de carrera.
+
+Plan de Interacción por Dependencia de Clases
+Definición: El plan de interacción por dependencia de clases define las relaciones y
+acoplamientos entre las clases del sistema, garantizando modularidad, mantenibilidad y
+bajo acoplamiento.
+Parámetros asociados al proyecto
+•
+
+El sistema debe respetar estrictamente la arquitectura MVC definida en Laravel.
+
+•
+
+Las dependencias entre clases deben gestionarse mediante inyección de
+dependencias.
+
+•
+
+Los controladores no deben contener lógica de negocio compleja; esta debe
+residir en Modelos y Servicios.
+
+•
+
+Las modificaciones en un módulo (Inventario, Facturación, Carrito) no deben
+impactar a otros módulos.
+
+Plan de Pruebas de la Aplicación
+Objetivo del Plan de Pruebas
+Verificar que el Sistema de Inventarios, Facturación y Carrito cumpla con los
+requerimientos funcionales y no funcionales definidos, garantizando calidad, seguridad
+y correcto funcionamiento en los canales POS y E-commerce.
+Alcance de las Pruebas
+El plan de pruebas cubre los siguientes módulos:
+•
+
+Gestión de Productos
+
+•
+
+Gestión de Bodega
+
+•
+
+Gestión de Facturación
+
+•
+
+Carrito de Compras
+
+Integración POS – Canal Digital
+3. Tipos de Pruebas Aplicadas
+3.1 Pruebas Unitarias
+•
+
+Se validan métodos críticos como cálculo de IVA, actualización de stock y
+validación de precios.
+
+•
+
+Se ejecutan mediante PHPUnit 11, con cobertura mínima del 80%.
+
+3.2 Pruebas de Integración
+
+•
+
+Se verifica la correcta interacción entre módulos (ej. Facturación ↔ Bodega).
+
+•
+
+Se valida que una venta actualice correctamente el inventario y genere la factura.
+
+3.3 Pruebas Funcionales
+•
+
+Se valida que cada requerimiento funcional (RF1–RF7) se cumpla según los
+casos de uso definidos.
+
+•
+
+Se prueban flujos principales, alternos y excepciones documentadas.
+
+3.4 Pruebas de Rendimiento
+•
+
+Se valida que las consultas y transacciones no superen los 2 segundos de
+respuesta.
+
+•
+
+Se simulan accesos concurrentes desde POS y E-commerce.
+
+3.5 Pruebas de Seguridad
+•
+
+Se valida el acceso por roles y la restricción a módulos administrativos.
+
+•
+
+Se comprueba el cifrado de credenciales y la protección contra inyección SQL.
+
+3.6 Pruebas de Usabilidad
+•
+
+Se verifica la correcta visualización de mensajes, alertas y confirmaciones.
+
+•
+
+Se valida la navegación intuitiva y consistente en ambos canales de venta.
+
+4. Entorno de Pruebas
+•
+
+Lenguaje: PHP 8.4
+
+•
+
+Framework: Laravel 12.x
+
+•
+
+Base de Datos: PostgreSQL 17.2
+
+•
+
+Contenedores: Docker 27.x
+
+•
+
+Servidor: Nginx 1.26
+
+5. Criterios de Aceptación
+
+•
+
+Todos los casos de prueba deben ejecutarse sin errores críticos.
+
+•
+
+No deben existir fallos de integridad de datos.
+
+•
+
+Los tiempos de respuesta deben cumplir los límites definidos.
+
+•
+
+Las funcionalidades críticas deben superar las pruebas antes de pasar a
+producción.
+
+6. Responsables
+Administrador de Calidad: Definir, ejecutar y registrar los resultados de las pruebas.
+Equipo de Desarrollo: Corregir defectos y validar soluciones.
+
+PLAN DE PRUEBAS - GESTIÓN DE PROVEEDORES
+1. Matriz de pruebas de integración -- módulo RF1
+Hilo
+
+Caso de uso
+
+Descripción del recorrido funcional
+
+H1
+
+RF1.1 Crear
+
+Integra la captura de datos, validación de RUC único,
+
+Proveedor
+
+validación de campos obligatorios, persistencia en base
+de datos con estado ACT por defecto y
+actualización/refresco del listado de proveedores.
+
+H2
+
+RF1.2 Actualizar
+
+Integra la edición del registro, validación de cambios,
+
+Proveedor
+
+restricción de edición del RUC (no editable),
+actualización en base de datos y refresco del listado.
+
+H3
+
+RF1.3 Eliminar
+
+Integra la confirmación de eliminación, validación de
+
+Proveedor
+
+relaciones/órdenes asociadas (RN-PROV-02),
+eliminación lógica (cambio de estado a INA) y refresco
+del listado.
+
+H4
+
+RF1.4 Consulta por Integra la búsqueda por parámetro, validación de
+parámetros
+
+parámetro, recuperación de información y visualización
+de resultados (o mensaje informativo si no existen
+coincidencias).
+
+2. Matriz de Pruebas --- RF1.1 Crear Proveedor (Hilo H1)
+Precondiciones:
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+El sistema muestra el Panel de control.
+
+•
+
+El actor presiona el botón "Ver módulo" de proveedores.
+
+•
+
+El sistema muestra el listado de proveedores existentes.
+
+•
+
+El actor selecciona la opción "Nuevo Proveedor".
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+H1-01 Registro
+exitoso
+
+Datos de entrada
+
+Resultado esperado
+
+Razón social válida, RUC
+
+El sistema valida los datos,
+
+único, teléfono y correo
+
+registra el proveedor y
+
+válidos
+
+asigna estado ACT por
+defecto, actualiza el listado.
+
+H1-02 Registro con
+confirmación
+
+Registro con confirmación
+
+El sistema persiste la
+información en base de
+datos y confirma el registro
+con mensaje de éxito.
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+H1-03 Campos
+incompletos
+
+Datos de entrada
+
+Resultado esperado
+
+Falta Razón social o
+
+El sistema muestra mensaje de
+
+RUC
+
+error indicando campos
+obligatorios; no registra
+información.
+
+H1-04 Formato
+inválido
+
+Correo sin formato
+
+El sistema muestra mensaje de
+
+válido / teléfono
+
+error; no permite guardar hasta
+
+inválido
+
+corregir.
+
+Casos de prueba --- Flujo alterno FA2
+ID
+
+Escenario
+
+Datos de entrada
+
+H1-05 Cancelación de Usuario presiona
+registro
+
+Resultado esperado
+
+El sistema descarta la información
+
+“Cancelar” antes de
+
+ingresada y retorna al listado sin
+
+guardar
+
+registrar cambios.
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H1-
+
+RUC
+
+RUC ya existente en
+
+El sistema muestra mensaje de
+
+E1
+
+duplicado
+
+el sistema
+
+restricción (RUC duplicado) y no
+permite registrar el proveedor.
+
+Criterios de aceptación
+•
+
+El registro de un proveedor con datos válidos se realiza correctamente,
+cumpliendo RN-PROV-01 (RUC único) y RN-PROV-03 (campos obligatorios).
+
+•
+
+El sistema asigna automáticamente el estado ACT por defecto (RN-PROV-04).
+
+•
+
+No se permiten RUCs duplicados en el sistema.
+
+3. Matriz de Pruebas --- RF1.2 Actualizar Proveedor (Hilo H2)
+Precondiciones:
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+Existe al menos un proveedor en estado ACT.
+
+•
+
+El sistema muestra el listado de proveedores.
+
+•
+
+El actor selecciona un proveedor y presiona “Actualizar”.
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+H2-01 Actualización
+exitosa
+
+Datos de entrada
+
+Resultado esperado
+
+Cambio válido en
+
+El sistema valida cambios,
+
+teléfono/correo/dirección
+
+actualiza en base de datos y
+refresca el listado con los
+datos nuevos.
+
+H2-02 Confirmación
+de
+
+Datos válidos y usuario
+
+El sistema guarda los
+
+presiona “Guardar”
+
+cambios y muestra mensaje
+
+actualización
+
+de confirmación.
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+H2-03 Datos
+inválidos
+
+Datos de entrada
+
+Resultado esperado
+
+Correo o teléfono
+
+El sistema muestra mensaje de
+
+inválidos
+
+error y no guarda cambios.
+
+Casos de prueba --- Flujo alterno FA2
+ID
+
+Escenario
+
+Datos de entrada
+
+H2-04 Cancelación de Usuario presiona
+actualización
+
+“Cancelar”
+
+Resultado esperado
+
+El sistema descarta cambios y
+retorna al listado sin modificar
+datos.
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H2-
+
+Intento de
+
+Usuario intenta editar
+
+El sistema mantiene el RUC como
+
+E1
+
+modificar
+
+RUC (campo
+
+no editable y no permite alterarlo.
+
+RUC
+
+bloqueado)
+
+Criterios de aceptación
+•
+
+El sistema permite actualizar un proveedor solo con datos válidos.
+
+•
+
+El RUC no puede ser modificado (regla operacional del módulo).
+
+•
+
+Los cambios se reflejan en el listado luego de guardar.
+
+4. Matriz de Pruebas --- RF1.3 Eliminar Proveedor (Hilo H3)
+Precondiciones:
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+Existe un proveedor en estado ACT.
+
+•
+
+El actor selecciona el proveedor desde el listado y presiona “Eliminar”.
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+H3-01 Eliminación
+lógica exitosa
+
+Datos de entrada
+
+Resultado esperado
+
+Proveedor sin
+
+El sistema solicita
+
+relaciones/órdenes
+
+confirmación; al confirmar,
+
+asociadas
+
+cambia estado a INA y
+refresca el listado.
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H3-02 Cancelar
+eliminación
+
+Usuario presiona
+
+El sistema no realiza cambios y
+
+“Cancelar” en
+
+retorna al listado.
+
+confirmación
+
+Casos de prueba --- Flujo alterno FA2
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H3-03 Reintento
+
+Usuario vuelve a
+
+El sistema permite la acción solo
+
+intentar eliminar tras
+
+si se cumplen condiciones; caso
+
+mensaje
+
+contrario mantiene restricción.
+
+luego de error
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H3-
+
+Proveedor con
+
+Proveedor con
+
+El sistema muestra mensaje de
+
+E1
+
+órdenes
+
+registros dependientes
+
+restricción (RN-PROV-02) y no
+
+asociadas
+
+permite eliminación; mantiene
+estado ACT.
+
+Criterios de aceptación
+•
+
+La eliminación de proveedores es lógica, cambiando a estado INA.
+
+•
+
+No se permite eliminar proveedores con registros asociados (RN-PROV-02).
+
+•
+
+El listado se actualiza después de una eliminación exitosa.
+
+5. Matriz de Pruebas --- RF1.4 Consulta proveedor por parámetro (Hilo H4)
+Precondiciones:
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+Existen proveedores registrados.
+
+•
+
+El sistema muestra el listado de proveedores.
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+H4-01 Consulta
+exitosa
+
+Datos de entrada
+
+Resultado esperado
+
+Parámetro existente (RUC o
+
+El sistema recupera y
+
+razón social)
+
+muestra los proveedores
+coincidentes.
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+H4-02 Parámetro sin
+
+Datos de entrada
+
+Resultado esperado
+
+Parámetro inexistente
+
+El sistema muestra mensaje
+
+coincidencias
+
+informativo: “No se encontraron
+resultados”.
+
+Casos de prueba --- Flujo alterno FA2
+
+ID
+
+Escenario
+
+H4-03 Campo vacío
+
+Datos de entrada
+
+Resultado esperado
+
+Parámetro vacío
+
+El sistema solicita ingresar un
+parámetro o muestra el listado
+completo (según tu estándar).
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H4-
+
+Error de
+
+Interrupción o fallo de
+
+El sistema muestra mensaje de
+
+E1
+
+consulta
+
+consulta
+
+error controlado y no se bloquea
+la interfaz.
+
+Criterios de aceptación
+•
+
+El sistema permite consultar por un parámetro y muestra coincidencias
+correctamente.
+
+•
+
+Si no existen resultados, se informa al usuario sin errores.
+
+•
+
+La consulta no altera registros ni estados.
+
+PLAN DE PRUEBAS - GESTIÓN DE PRODUCTOS
+1. Matriz de pruebas de integración -- módulo RF2
+Hilo
+
+Caso de uso
+
+Descripción del recorrido funcional
+
+H1
+
+RF2.1 Crear
+
+Integra captura de datos, validación de campos
+
+Producto
+
+obligatorios, validación de valores numéricos
+(precio/stock), persistencia en base de datos con estado
+ACT por defecto y actualización del listado de
+productos.
+
+H2
+
+RF2.2 Actualizar
+
+Integra edición del registro, validación de cambios,
+
+Producto
+
+actualización en base de datos y refresco del listado de
+productos.
+
+H3
+
+RF2.3 Eliminar
+
+Integra confirmación de eliminación, validación de
+
+Producto
+
+transacciones asociadas, eliminación lógica (cambio de
+estado a INA) y refresco del listado.
+
+H4
+
+RF2.4 Consultar
+
+Integra búsqueda por parámetro, validación del
+
+Producto por
+
+parámetro, recuperación de información y visualización
+
+Parámetro
+
+de resultados.
+
+2. Matriz de Pruebas --- RF2.1 Crear Producto (Hilo H1)
+Precondiciones:
+
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+El sistema muestra el Panel de control.
+
+•
+
+El actor accede al módulo de Gestión de Productos.
+
+•
+
+El sistema muestra el listado de productos existentes.
+
+•
+
+El actor selecciona la opción “Nuevo Producto”.
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+H1-01 Registro
+exitoso
+
+Datos de entrada
+
+Resultado esperado
+
+Nombre válido, categoría
+
+El sistema valida datos,
+
+seleccionada, precio y stock
+
+registra el producto con
+
+numéricos positivos
+
+estado ACT y actualiza el
+listado.
+
+H1-02 Registro con
+confirmación
+
+Datos válidos y usuario
+
+El sistema persiste la
+
+presiona “Guardar”
+
+información en base de
+datos y muestra
+confirmación.
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+H1-03 Campos
+incompletos
+
+Datos de entrada
+
+Resultado esperado
+
+Falta nombre o
+
+El sistema muestra mensaje de
+
+categoría
+
+error y no permite guardar.
+
+H1-04 Valores no
+numéricos
+
+Precio o stock con
+
+El sistema muestra error de
+
+letras/negativos
+
+validación numérica y no registra.
+
+Casos de prueba --- Flujo alterno FA2
+ID
+
+Escenario
+
+Datos de entrada
+
+H1-05 Cancelación de Usuario presiona
+registro
+
+Resultado esperado
+
+El sistema descarta la información
+
+“Cancelar” antes de
+
+ingresada y retorna al listado sin
+
+guardar
+
+registrar cambios.
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H1-
+
+Producto
+
+Nombre ya existente
+
+El sistema muestra mensaje de
+
+E1
+
+duplicado
+
+(según regla del
+
+restricción y no permite registrar.
+
+módulo)
+
+Criterios de aceptación
+•
+
+El producto se registra correctamente con datos válidos y estado ACT.
+
+•
+
+Precio y stock deben ser numéricos positivos.
+
+•
+
+El sistema actualiza el listado tras el registro.
+
+3. Matriz de Pruebas --- RF2.2 Actualizar Producto (Hilo H2)
+Precondiciones:
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+Existe al menos un producto en estado ACT.
+
+•
+
+El actor selecciona un producto del listado y presiona “Actualizar”.
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+Cambio válido en
+
+El sistema valida, actualiza
+
+exitosa
+
+precio/stock/categoría
+
+en BD y refresca el listado.
+
+H2-02 Confirmación
+
+Datos válidos y usuario
+
+El sistema guarda cambios y
+
+presiona “Guardar”
+
+confirma la operación.
+
+H2-01 Actualización
+
+de
+actualización
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+H2-03 Datos
+inválidos
+
+Datos de entrada
+
+Resultado esperado
+
+Precio/stock inválido
+
+El sistema muestra mensaje de
+
+o vacío
+
+error y no guarda cambios.
+
+Casos de prueba --- Flujo alterno FA2
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H2-04 Cancelación de Usuario presiona
+actualización
+
+“Cancelar”
+
+El sistema descarta cambios y
+retorna al listado.
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H2-
+
+Error en
+
+Falla al persistir en
+
+El sistema muestra mensaje de
+
+E1
+
+actualización
+
+BD
+
+error controlado y mantiene datos
+originales.
+
+Criterios de aceptación
+•
+
+Solo se actualizan productos con información válida.
+
+•
+
+El listado se refresca después de guardar cambios.
+
+•
+
+Se manejan errores sin pérdida de integridad.
+
+4. Matriz de Pruebas --- RF2.3 Eliminar Producto (Hilo H3)
+Precondiciones:
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+Existe un producto en estado ACT.
+
+•
+
+El actor selecciona el producto y presiona “Eliminar”.
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+H3-01 Eliminación
+lógica exitosa
+
+Datos de entrada
+
+Resultado esperado
+
+Producto sin transacciones
+
+El sistema confirma; al
+
+asociadas
+
+aceptar, cambia estado a
+INA y refresca listado.
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H3-02 Cancelar
+
+Usuario presiona
+
+El sistema no realiza cambios y
+
+“Cancelar” en
+
+retorna al listado.
+
+eliminación
+
+confirmación
+
+Casos de prueba --- Flujo alterno FA2
+ID
+
+Escenario
+
+H3-03 Reintento de
+eliminación
+
+Datos de entrada
+
+Resultado esperado
+
+Usuario intenta
+
+El sistema mantiene la regla: solo
+
+nuevamente
+
+permite si no hay transacciones.
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H3-
+
+Producto con
+
+Producto con
+
+El sistema muestra mensaje de
+
+E1
+
+transacciones
+
+ventas/órdenes
+
+restricción y no permite eliminar;
+
+asociadas
+
+mantiene estado ACT.
+
+Criterios de aceptación
+•
+
+La eliminación es lógica (estado INA).
+
+•
+
+No se permite eliminar productos con transacciones asociadas.
+
+•
+
+El listado se actualiza tras eliminación exitosa.
+
+5. Matriz de Pruebas --- RF2.4 Consulta producto por parámetro (Hilo H4)
+Precondiciones:
+•
+
+El actor tiene rol Administrador (RN-AUT-01).
+
+•
+
+Existen productos registrados.
+
+•
+
+El sistema muestra el listado de productos.
+
+Casos de prueba del flujo principal
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H4-01 Consulta
+
+Parámetro existente
+
+El sistema muestra
+
+(nombre/técnico)
+
+productos coincidentes.
+
+exitosa
+
+Casos de prueba --- Flujo alterno FA1
+ID
+
+Escenario
+
+H4-02 Parámetro sin
+
+Datos de entrada
+
+Resultado esperado
+
+Parámetro inexistente
+
+El sistema muestra mensaje
+
+coincidencias
+
+informativo: “No se encontraron
+resultados”.
+
+Casos de prueba --- Flujo alterno FA2
+ID
+
+Escenario
+
+H4-03 Parámetro
+
+Datos de entrada
+
+Resultado esperado
+
+Campo vacío
+
+El sistema solicita ingresar un
+
+vacío
+
+parámetro o muestra listado
+completo (según tu estándar).
+
+Casos de prueba --- Excepciones del sistema
+ID
+
+Escenario
+
+Datos de entrada
+
+Resultado esperado
+
+H4-
+
+Error de
+
+Falla de consulta
+
+El sistema muestra mensaje de
+
+E1
+
+consulta
+
+error controlado y mantiene
+operatividad del módulo.
+
+Criterios de aceptación
+•
+
+La consulta por parámetro devuelve resultados correctos.
+
+•
+
+Si no hay coincidencias, el sistema informa correctamente.
+
+•
+
+No se alteran registros durante la consulta.
+
+FASE DE IMPLEMENTACIÓN
+RF1: Gestión de proveedores
+RF1.1: Crear Proveedor
+
+RF1.2: Actualizar Proveedor
+
+RF1.3 Eliminar Proveedor
+
+RF1.4 Búsqueda por parámetro
+
+RF2: Gestión de productos
+RF2.1: Crear Producto
+
+RF2.2: Actualizar Producto
+
+RF2.3: Eliminar Producto
+
+RF2.4: Búsqueda por parámetro
+
+FASE DE POSTMORTE
+Agenda – Desarrollador
+El rol de Desarrollador es responsable de la implementación del software conforme a
+los requisitos, estándares de codificación y prácticas del proceso TSP. Participa en
+revisiones de código, gestiona defectos reportados y contribuye con métricas de
+productividad y calidad.
+Definición de Equipo
+Participación activa en:
+•
+
+Diseño
+
+•
+
+Codificación
+
+•
+
+Pruebas unitarias
+
+Consideraciones de Trabajo en Equipo
+•
+
+Uso de control de versiones
+
+•
+
+Revisión de código por pares
+
+•
+
+Comunicación constante con planificación y calidad
+
+Definición de Roles
+El desarrollador ejecuta:
+•
+
+Implementación de funcionalidades
+
+•
+
+Corrección de defectos
+
+•
+
+Apoyo técnico en pruebas
+
+Entregables del rol
+
+Evolución del rol desempeñado
+
+Análisis de Resultados
+•
+
+Se requirió más tiempo por refactorización
+
+•
+
+Se redujeron defectos gracias a revisiones tempranas
+
+•
+
+Se generó código adicional no contemplado inicialmente
+
+Propósitos de mejora (Desarrollador)
+1. Aumentar cobertura de pruebas unitarias.
+2.
+
+Integrar revisiones de código antes de integrar cambios
+
+3. Estandarizar convenciones de desarrollo
+
+Agenda – Planificación
+El rol de Planificación es responsable de estimar, organizar y controlar el trabajo del
+equipo. Define el cronograma, el tamaño del producto, esfuerzo, tiempos y puntos de
+control. Además, evalúa el cumplimiento de lo planificado vs. lo ejecutado,
+identificando desviaciones y proponiendo mejoras para ciclos posteriores del TSP.
+Definición de Equipo: Equipo multidisciplinario conformado por: Líder, Planificación,
+Calidad, Soporte y Desarrollador. Trabajo colaborativo basado en disciplina, métricas y
+mejora continua.
+Consideraciones de Trabajo en Equipo
+•
+
+Reuniones de seguimiento semanales
+
+•
+
+Uso de cronograma y tablero Kanban
+
+•
+
+Registro de métricas por fase
+
+•
+
+Comunicación a través de canales oficiales del proyecto
+
+Definición de Roles
+•
+
+Planificación: estimaciones y seguimiento
+
+•
+
+Líder: coordinación general
+
+•
+
+Calidad: revisión de entregables
+
+•
+
+Desarrollador: implementación
+
+•
+
+Soporte: apoyo técnico y documental
+
+Ciclo de Vida
+Fases aplicadas en el proyecto:
+
+4. Lanzamiento
+5. Estrategia
+6. Planificación
+7. Requerimientos
+8. Diseño
+9. Implementación
+10. Pruebas
+11. Postmorte
+Entegables de cada fase
+
+Evolución del rol desempeñado
+
+Análisis de Resultados
+•
+
+Se subestimó el esfuerzo de desarrollo
+
+•
+
+Incremento de defectos en fase de pruebas
+
+•
+
+Se amplió la documentación respecto a lo previsto
+
+•
+
+La desviación mayor ocurrió en tiempo y LOC
+
+Propósitos de mejora (Planificación)
+1. Incorporar historial de métricas para futuras estimaciones.
+2. Reservar buffer del 15% de tiempo en tareas críticas
+3. Planificar revisiones técnicas intermedias
+
+PEER – Development
+
+PEER – Planning
+
+WEEKS
+Week 1
+
+Week 2
+
+Week 3
+
+Week 4
+
+

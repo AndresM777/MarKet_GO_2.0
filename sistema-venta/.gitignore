@@ -1,0 +1,26 @@
+# Dependencias (NUNCA subir esto)
+node_modules/
+**/node_modules/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+firebase-debug.log*
+
+# Builds de producción (Se generan al desplegar)
+dist/
+**/dist/
+.output/
+
+# Archivos de entorno (AQUÍ ESTÁN TUS CLAVES, NO SUBIR)
+.env
+.env.local
+.env.*.local
+**/backend-nestjs/.env
+
+# Editor e IDE
+.idea/
+.vscode/
+*.swp
+*.DS_Store

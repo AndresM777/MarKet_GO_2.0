@@ -1,0 +1,583 @@
+/* ==========================================================
+   VARIABLES Y PALETA GLOBAL
+   ========================================================== */
+:root {
+    --brand-dark: #b10000;          /* rojo principal */
+    --brand-dark-hover: #8c0000;
+    --search-bg: #f3f6f9;           /* amarillo claro para contraste */
+    --ink: #101418;
+    --bg: #f3f6f9;
+}
+
+/* Fondo rojo general */
+.bg-brand-dark {
+    background-color: var(--brand-dark) !important;
+}
+
+/* ====================
+    CABECERA
+   ==================== */
+
+.site-header{
+    position: sticky;
+    top: 0;
+    z-index: 1030; /* por encima del contenido */
+}
+
+/* Logo más grande */
+.brand-logo {
+    height: 70px;
+}
+
+/* Botón categorías (sin margin fijo) */
+.dropdown-toggle{
+    border-radius: 0.6rem !important;
+    margin-left: 0 !important;
+}
+
+/* Buscador (sin margin fijo) */
+.navbar-search{
+    display: flex !important;
+    align-items: center;
+    width: 100%;
+    max-width: 610px;
+    margin-left: 0;
+}
+
+
+/* Input de búsqueda estilo catálogo (como tu imagen) */
+.search-input {
+    background: #ffffff !important;              /* blanco */
+    border: 1px solid #dcdcdc !important;        /* borde gris claro */
+    border-radius: 2rem !important;              /* redondeado */
+    padding-left: 15px;
+    height: 40px;
+    font-size: 15px;
+}
+
+/* Botón con icono de lupa dentro del input */
+.search-btn-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    border: none;
+    background: transparent;
+    padding: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #888;
+    cursor: pointer;
+}
+
+.search-btn-icon i {
+    font-size: 16px;
+}
+
+/* Íconos */
+.nav-link i {
+    color: white;
+}
+
+
+
+/* ==========================================================
+   FOOTER
+   ========================================================== */
+
+.social-dot {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #ffffff22;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+}
+
+.social-dot:hover {
+    background: #ffffff44;
+}
+
+/* Tarjetas de pago */
+.payment-pill {
+    padding: .25rem .5rem;
+    border-radius: .35rem;
+    background: #ffffff22;
+    border: 1px solid #ffffff33;
+    color: #fff;
+}
+
+/* Listas */
+.footer-list {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-link {
+    color: #6c757d;
+    text-decoration: none;
+}
+
+.footer-link:hover {
+    color: var(--brand-dark);
+    text-decoration: underline;
+}
+
+/* Fondo blanco del footer inferior */
+.bg-light-subtle {
+    background: #ffffff;
+}
+
+/* Línea inferior */
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ddd;
+    margin-top: 1.5rem;
+}
+
+/* Logo footer */
+.footer-logo {
+    width: 100%;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center !important;
+    justify-content: center;
+    text-align: center;
+}
+
+.footer-logo-img {
+    width: 180px !important; /* más grande */
+    height: auto;
+    opacity: 0.9;
+}
+/* ==========================================================
+   FOOTER - RESPONSIVE (AJUSTES FINALES)
+   ========================================================== */
+
+/* ======= MÓVIL ======= */
+@media (max-width: 576px) {
+
+    /* Parte superior: redes + pagos */
+    footer .bg-brand-dark .d-flex {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        text-align: center;
+    }
+
+    /* Footer bottom: se apila */
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    /* Links legales */
+    .footer-bottom .d-flex {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    /* Logo más pequeño en móvil */
+    .footer-logo-img {
+        width: 140px !important;
+    }
+}
+
+/* ======= TABLET ======= */
+@media (min-width: 577px) and (max-width: 991px) {
+
+    .footer-bottom {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .footer-bottom .d-flex {
+        justify-content: flex-start;
+    }
+
+    .footer-logo-img {
+        width: 160px !important;
+    }
+}
+
+
+
+
+/* --------------BODY--------------- */
+/* ==========================================================
+   HERO CARRUSEL DINÁMICO – FULL WIDTH
+   ========================================================== */
+
+.hero-carousel{
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    border-radius: 20px;
+    margin-top: 0.2rem;   /* espacio blanco pequeño */
+    margin-bottom: 1rem;
+}
+
+#hero-slides{
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Slide */
+.hero-slide{
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity .6s ease;
+}
+
+.hero-slide.active{
+    opacity: 1;
+}
+
+/* Contenido */
+.hero-content{
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 650px;
+    color: #fff;
+    text-align: right;
+}
+
+.hero-content h2{
+    font-size: clamp(1.6rem, 3vw, 3rem);
+    font-weight: 900;
+}
+
+.hero-content p{
+    margin: 1rem 0;
+    font-size: 1.5rem;
+}
+
+.hero-content a{
+    display: inline-block;
+    background: #ffc107;
+    color: #000;
+    padding: 10px 22px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Flechas */
+.hero-arrow{
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #fff;
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 1.8rem;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.hero-arrow.left{ left: 20px; }
+.hero-arrow.right{ right: 20px; }
+
+/* Responsive */
+@media (max-width: 768px){
+    .hero-carousel{ height: 280px; }
+
+    .hero-content{
+        right: 5%;
+        left: 5%;
+        text-align: center;
+    }
+}
+
+
+
+
+/* ======================
+   CATEGORÍAS DINÁMICAS
+   ====================== */
+
+.categoria-item {
+    width: 180px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.categoria-item img {
+    width: 180px;
+    height: 160px;
+    object-fit: cover;          /* 🔑 CLAVE */
+    object-position: center;    /* centra la imagen */
+    border-radius: 12px;
+    background: #f2f2f2;
+    padding: 0;
+    transition: transform .3s ease;/* quitamos padding */
+}
+
+
+
+.categoria-item img:hover {
+    transform: scale(1.1);
+}
+
+.categoria-item p {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+    margin-top: 8px;
+}
+
+/* Mostrar las 9 categorías en una sola línea */
+#listaCategorias{
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 48px;
+    overflow: hidden;
+    padding: 20px 0;
+}
+
+.categorias-wrapper{
+    position: relative;
+    width: 100%;
+    max-width: 1400px;   /* controla el ancho real (rectángulo rojo) */
+    overflow: hidden;
+    margin: 0 auto;      /* lo centra */
+}
+
+#listaCategoria::-webkit-scrollbar{
+    display: none;
+}
+.categoria-item{
+    width: 140px;
+    text-align: center;
+    flex: 0 0 auto;
+}
+@media (max-width: 768px){
+    .categoria-item {
+        width: 150px;
+
+    }
+    .categoria-item img {
+        width: 120px;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 50%;
+        background: #f2f2f2;
+        padding: 8px;
+    }
+}
+
+
+
+
+
+
+
+.categorias-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+#carouselDestacados .card {
+    border-radius: 12px;
+}
+
+#carouselDestacados img {
+    height: 150px;
+    object-fit: contain;
+    padding: 10px;
+}
+/* ===============================
+   CARRUSEL PRODUCTOS DESTACADOS
+   =============================== */
+.productos-carousel-viewport {
+    width: calc(200px * 5 + 24px * 4);
+    overflow: hidden;
+    margin: 0 auto; /* CENTRADO */
+}
+
+
+.productos-carousel-track {
+    display: flex;
+    gap: 24px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+}
+
+.productos-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+.producto-card {
+    flex: 0 0 auto;
+    width: 200px;        /* MÁS DELGADO */
+    border-radius: 14px;
+}
+
+
+
+#carouselOfertas .card img,
+#carouselDestacados .card img {
+    height: 150px;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.badge.bg-danger {
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+.productos-carousel-wrapper {
+    display: flex;
+    align-items: center; /* flechas centradas verticalmente */
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+}
+
+.productos-arrow {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    cursor: pointer;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+/* ===============================
+   TARJETAS OFERTAS
+=============================== */
+
+.oferta-card {
+    width: 14rem;
+}
+
+.oferta-badge {
+    font-size: 0.8rem;
+}
+/* ===============================
+   ESPACIADO RESPONSIVE OFERTAS
+=============================== */
+
+.seccion-ofertas {
+    padding-bottom: 1rem;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+    .seccion-ofertas {
+        padding-bottom: 3rem;
+    }
+}
+
+/* Móvil */
+@media (max-width: 576px) {
+    .seccion-ofertas {
+        padding-bottom: 2rem;
+    }
+}
+
+.resumen-carrito {
+    border-radius: 14px;
+    background: #fff;
+}
+
+.resumen-carrito h5 {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+#listaCarrito .card {
+    border-radius: 14px;
+    transition: box-shadow 0.2s ease;
+}
+
+#listaCarrito .card:hover {
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+#listaCarrito img {
+    max-height: 80px;
+    object-fit: contain;
+}
+/* ================= REGISTRO ================= */
+
+.card.rounded-4 {
+    border-radius: 18px !important;
+}
+
+.card h6 {
+    letter-spacing: 0.5px;
+}
+
+.form-control,
+.form-select {
+    border-radius: 10px;
+    padding: 10px 12px;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #ff0734;
+    box-shadow: 0 0 0 0.15rem rgb(255, 7, 52);
+}
+
+.form-check-label {
+    font-size: 0.9rem;
+    color: #555;
+}
+
+#btnRegistrar {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+#btnRegistrar:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(255, 193, 7, 0.4);
+}

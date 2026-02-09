@@ -1,0 +1,81 @@
+*********prociciurs de compras**********
+CALL P_GENERATE_PROVEEDORES(20);
+CALL P_GENERATE_COMPRAS(50);
+CALL P_APROBAR_COMPRA('OC00001');
+CALL P_DELETE_PROVEEDOR('');
+CALL P_RECOVER_PROVEEDOR('');
+SELECT * FROM V_PROVEEDORES LIMIT 5;
+
+-- Ver Compras a Proveedores (Abastecimiento)
+SELECT * FROM V_COMPRAS_CABECERA 
+ORDER BY Total_Compra DESC 
+LIMIT 10;
+
+jefe_compras
+aux_compras
+oper_compras
+123qwe
+*********prociciurs de ventas**********
+CALL P_GENERATE_CLIENTES(50);
+CALL P_GENERATE_VENTAS(200);
+CALL P_APROBAR_FACTURA('FAC0001'); 
+CALL P_DELETE_CLIENTE('');
+CALL P_RECOVER_CLIENTE('');
+SELECT * FROM V_CLIENTES LIMIT 10;
+-- Ver Facturas Aprobadas (Ventas reales cerradas)
+SELECT * FROM V_FACTURAS_CABECERA 
+WHERE Estado = 'APR' 
+ORDER BY Fecha DESC 
+LIMIT 10;
+
+jefe_ventas
+aux_ventas
+oper_ventas
+123qwe
+*********prociciurs de inventarios**********
+CALL P_GENERATE_PRODUCTOS(100);
+CALL P_GENERATE_AJUSTES(20);
+CALL P_APROBAR_AJUSTE('AJU0001');
+CALL P_DELETE_PRODUCTO('');
+CALL P_RECOVER_PRODUCTO('');
+SELECT * FROM V_PRODUCTOS LIMIT 10;
+-- Ver qué productos tienen movimiento (Entradas/Salidas)
+SELECT * FROM V_INVENTARIO_RESUMEN 
+WHERE Entradas > 0 OR Salidas > 0 
+ORDER BY Stock_Actual DESC 
+LIMIT 15;
+
+jefe_inventario
+aux_inventario
+oper_inventario
+123qwe
+*********prociciurs de talento humano**********
+CALL P_GENERATE_EMPLEADOS(30);
+CALL P_GENERATE_PAGOS(6);
+CALL P_APROBAR_PAGO('PAG0001');
+CALL P_DELETE_EMPLEADO('');
+CALL P_RECOVER_EMPLEADO('');
+SELECT * FROM V_EMPLEADOS ORDER BY Departamento LIMIT 10;
+SELECT * FROM V_NOMINA_RESUMEN;
+-- Ver "Boletas de Pago" individuales (Cuánto recibe cada uno)
+SELECT * FROM V_BOLETA_PAGO 
+WHERE Sueldo > 500 
+LIMIT 10;
+
+jefe_rrhh
+aux_rrhh
+oper_rrhh
+123qwe
+*********contabilidad******************************
+CALL P_GENERATE_ASIENTOS(20);
+CALL P_APROBAR_ASIENTO('ASI0050');
+SELECT * FROM V_LIBRO_DIARIO LIMIT 20;
+
+jefe_contable
+aux_contable
+oper_contable
+123qwe
+*********DBA******************************
+DELETE FROM CLIENTES WHERE id_Cliente = 'CLI0050';
+CALL P_BUSCAR_LOGS('CLIENTES', NULL, 'DELETE');
+CALL P_RECUPERAR_DATA_LOG(150);

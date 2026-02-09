@@ -1,0 +1,19 @@
+{
+    "name": "sistema-venta-sync",
+    "version": "1.0.0",
+    "description": "Servicio de sincronización PostgreSQL a Firebase",
+    "main": "src/sync.js",
+    "scripts": {
+        "start": "node src/sync.js",
+        "dev": "nodemon src/sync.js"
+    },
+    "dependencies": {
+        "dotenv": "^16.3.1",
+        "firebase-admin": "^11.11.0",
+        "node-schedule": "^2.1.1",
+        "pg": "^8.11.3"
+    },
+    "devDependencies": {
+        "nodemon": "^3.0.1"
+    }
+}

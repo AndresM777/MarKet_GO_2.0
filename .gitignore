@@ -1,0 +1,71 @@
+# ============================================
+# GITIGNORE GLOBAL - MarketGo 2.0
+# ============================================
+
+# === Dependencias ===
+node_modules/
+**/node_modules/
+vendor/
+**/vendor/
+
+# === Builds de producción ===
+dist/
+**/dist/
+.output/
+build/
+
+# === Archivos de entorno (CONTIENEN CLAVES SECRETAS) ===
+.env
+.env.local
+.env.*.local
+**/.env
+**/backend-nestjs/.env
+
+# === Logs ===
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+firebase-debug.log*
+storage/logs/*.log
+
+# === Cache ===
+.cache/
+*.cache
+bootstrap/cache/*.php
+storage/framework/cache/**
+storage/framework/sessions/**
+storage/framework/views/**
+
+# === IDE y Editores ===
+.idea/
+.vscode/
+*.swp
+*.swo
+*.DS_Store
+Thumbs.db
+.junie/
+
+# === Archivos temporales ===
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# === PHP/Laravel ===
+storage/*.key
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+
+# === Imágenes repo local (se sincronizan via GitHub separado) ===
+imagenes_repo/
+
+# === Credenciales de Firebase (SECRETAS) ===
+**/firebase-credentials.json
+**/serviceAccountKey.json
+**/marketgo-*.json
+
+# === Otros ===
+.gemini/

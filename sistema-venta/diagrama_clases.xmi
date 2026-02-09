@@ -1,0 +1,442 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<XMI xmi.version="1.2" xmlns:UML="org.omg/standards/UML">
+  <XMI.header>
+    <XMI.documentation>
+      <XMI.exporter>Sistema de Ventas - Laravel</XMI.exporter>
+      <XMI.exporterVersion>1.0</XMI.exporterVersion>
+    </XMI.documentation>
+  </XMI.header>
+  <XMI.content>
+    <UML:Model xmi.id="sistema-ventas" name="Sistema de Ventas">
+      
+      <!-- ============================================= -->
+      <!-- PAQUETE: MODELS (Eloquent Models)            -->
+      <!-- ============================================= -->
+      <UML:Package xmi.id="pkg-models" name="App\Models">
+        
+        <!-- Model: User -->
+        <UML:Class xmi.id="model-user" name="User" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id" visibility="protected" type="int"/>
+            <UML:Attribute name="name" visibility="protected" type="string"/>
+            <UML:Attribute name="email" visibility="protected" type="string"/>
+            <UML:Attribute name="password" visibility="protected" type="string"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Productos -->
+        <UML:Class xmi.id="model-productos" name="Productos" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_producto" visibility="protected" type="string"/>
+            <UML:Attribute name="pro_descripcion" visibility="protected" type="string"/>
+            <UML:Attribute name="pro_codigo_barras" visibility="protected" type="string"/>
+            <UML:Attribute name="pro_precio_venta" visibility="protected" type="decimal"/>
+            <UML:Attribute name="pro_valor_compra" visibility="protected" type="decimal"/>
+            <UML:Attribute name="pro_imagen" visibility="protected" type="string"/>
+            <UML:Attribute name="pro_en_oferta" visibility="protected" type="boolean"/>
+            <UML:Attribute name="pro_porcentaje_oferta" visibility="protected" type="decimal"/>
+            <UML:Attribute name="estado_prod" visibility="protected" type="string"/>
+            <UML:Operation name="categoria()" visibility="public" type="BelongsTo"/>
+            <UML:Operation name="proveedor()" visibility="public" type="BelongsTo"/>
+            <UML:Operation name="stockPorBodega()" visibility="public" type="HasMany"/>
+            <UML:Operation name="scopeActivos()" visibility="public" type="Builder"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Cliente -->
+        <UML:Class xmi.id="model-cliente" name="Cliente" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_cliente" visibility="protected" type="string"/>
+            <UML:Attribute name="cli_nombre" visibility="protected" type="string"/>
+            <UML:Attribute name="cli_ruc_ced" visibility="protected" type="string"/>
+            <UML:Attribute name="cli_email" visibility="protected" type="string"/>
+            <UML:Attribute name="cli_telefono" visibility="protected" type="string"/>
+            <UML:Attribute name="cli_direccion" visibility="protected" type="string"/>
+            <UML:Attribute name="cli_afiliado" visibility="protected" type="boolean"/>
+            <UML:Attribute name="cli_porcentaje_descuento" visibility="protected" type="decimal"/>
+            <UML:Attribute name="estado_cli" visibility="protected" type="string"/>
+            <UML:Operation name="ciudad()" visibility="public" type="BelongsTo"/>
+            <UML:Operation name="facturas()" visibility="public" type="HasMany"/>
+            <UML:Operation name="scopeActivos()" visibility="public" type="Builder"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Proveedor -->
+        <UML:Class xmi.id="model-proveedor" name="Proveedor" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_proveedor" visibility="protected" type="string"/>
+            <UML:Attribute name="prv_nombre" visibility="protected" type="string"/>
+            <UML:Attribute name="prv_ruc" visibility="protected" type="string"/>
+            <UML:Attribute name="prv_email" visibility="protected" type="string"/>
+            <UML:Attribute name="prv_telefono" visibility="protected" type="string"/>
+            <UML:Attribute name="estado_prv" visibility="protected" type="string"/>
+            <UML:Operation name="productos()" visibility="public" type="HasMany"/>
+            <UML:Operation name="compras()" visibility="public" type="HasMany"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Categoria -->
+        <UML:Class xmi.id="model-categoria" name="Categoria" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_categoria" visibility="protected" type="string"/>
+            <UML:Attribute name="cat_descripcion" visibility="protected" type="string"/>
+            <UML:Attribute name="cat_padre" visibility="protected" type="string"/>
+            <UML:Attribute name="estado_cat" visibility="protected" type="string"/>
+            <UML:Operation name="productos()" visibility="public" type="HasMany"/>
+            <UML:Operation name="scopeActivas()" visibility="public" type="Builder"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Bodega -->
+        <UML:Class xmi.id="model-bodega" name="Bodega" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_bodega" visibility="protected" type="string"/>
+            <UML:Attribute name="bod_descripcion" visibility="protected" type="string"/>
+            <UML:Attribute name="estado_bod" visibility="protected" type="string"/>
+            <UML:Operation name="productosStock()" visibility="public" type="HasMany"/>
+            <UML:Operation name="scopeActivas()" visibility="public" type="Builder"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Proxbod (Stock por Bodega) -->
+        <UML:Class xmi.id="model-proxbod" name="Proxbod" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_producto" visibility="protected" type="string"/>
+            <UML:Attribute name="id_bodega" visibility="protected" type="string"/>
+            <UML:Attribute name="pxb_saldo_inicial" visibility="protected" type="int"/>
+            <UML:Attribute name="pxb_qty_ingresos" visibility="protected" type="int"/>
+            <UML:Attribute name="pxb_qty_egresos" visibility="protected" type="int"/>
+            <UML:Attribute name="pxb_saldo_final" visibility="protected" type="int"/>
+            <UML:Attribute name="estado_pxb" visibility="protected" type="string"/>
+            <UML:Operation name="producto()" visibility="public" type="BelongsTo"/>
+            <UML:Operation name="bodega()" visibility="public" type="BelongsTo"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Compra -->
+        <UML:Class xmi.id="model-compra" name="Compra" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_compra" visibility="protected" type="string"/>
+            <UML:Attribute name="id_proveedor" visibility="protected" type="string"/>
+            <UML:Attribute name="oc_fecha_creacion" visibility="protected" type="timestamp"/>
+            <UML:Attribute name="oc_subtotal" visibility="protected" type="decimal"/>
+            <UML:Attribute name="oc_iva" visibility="protected" type="decimal"/>
+            <UML:Attribute name="oc_total" visibility="protected" type="decimal"/>
+            <UML:Attribute name="estado_oc" visibility="protected" type="string"/>
+            <UML:Operation name="proveedor()" visibility="public" type="BelongsTo"/>
+            <UML:Operation name="detalles()" visibility="public" type="HasMany"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Recepcion -->
+        <UML:Class xmi.id="model-recepcion" name="Recepcion" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_recepcion" visibility="protected" type="string"/>
+            <UML:Attribute name="id_compra" visibility="protected" type="string"/>
+            <UML:Attribute name="rec_descripcion" visibility="protected" type="string"/>
+            <UML:Attribute name="rec_fecha_hora" visibility="protected" type="timestamp"/>
+            <UML:Attribute name="estado_rec" visibility="protected" type="string"/>
+            <UML:Operation name="compra()" visibility="public" type="BelongsTo"/>
+            <UML:Operation name="detalles()" visibility="public" type="HasMany"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: Ciudad -->
+        <UML:Class xmi.id="model-ciudad" name="Ciudad" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_ciudad" visibility="protected" type="string"/>
+            <UML:Attribute name="ciu_descripcion" visibility="protected" type="string"/>
+            <UML:Operation name="clientes()" visibility="public" type="HasMany"/>
+            <UML:Operation name="proveedores()" visibility="public" type="HasMany"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Model: UnidadMedida -->
+        <UML:Class xmi.id="model-unidadmedida" name="UnidadMedida" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="id_unidad_medida" visibility="protected" type="string"/>
+            <UML:Attribute name="um_descripcion" visibility="protected" type="string"/>
+            <UML:Attribute name="um_abreviatura" visibility="protected" type="string"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+      </UML:Package>
+      
+      <!-- ============================================= -->
+      <!-- PAQUETE: CONTROLLERS                         -->
+      <!-- ============================================= -->
+      <UML:Package xmi.id="pkg-controllers" name="App\Http\Controllers">
+        
+        <!-- Controller: AuthController -->
+        <UML:Class xmi.id="ctrl-auth" name="AuthController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="showLogin()" visibility="public" type="View"/>
+            <UML:Operation name="login(Request)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="logout()" visibility="public" type="RedirectResponse"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: ProductoController -->
+        <UML:Class xmi.id="ctrl-producto" name="ProductoController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View|JsonResponse"/>
+            <UML:Operation name="create()" visibility="public" type="View"/>
+            <UML:Operation name="store(Request)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+            <UML:Operation name="edit(string)" visibility="public" type="View"/>
+            <UML:Operation name="update(Request, string)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="destroy(string)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="porProveedor(string)" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="migrarAMongo()" visibility="public" type="JsonResponse"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: ClienteController -->
+        <UML:Class xmi.id="ctrl-cliente" name="ClienteController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View|JsonResponse"/>
+            <UML:Operation name="create()" visibility="public" type="View"/>
+            <UML:Operation name="store(Request)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+            <UML:Operation name="edit(string)" visibility="public" type="View"/>
+            <UML:Operation name="update(Request, string)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="destroy(string)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="buscarPorCedula(Request)" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="getDatos(string)" visibility="public" type="JsonResponse"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: ProveedorController -->
+        <UML:Class xmi.id="ctrl-proveedor" name="ProveedorController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View|JsonResponse"/>
+            <UML:Operation name="create()" visibility="public" type="View"/>
+            <UML:Operation name="store(Request)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+            <UML:Operation name="edit(string)" visibility="public" type="View"/>
+            <UML:Operation name="update(Request, string)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="destroy(string)" visibility="public" type="RedirectResponse"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: FacturaController -->
+        <UML:Class xmi.id="ctrl-factura" name="FacturaController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View|JsonResponse"/>
+            <UML:Operation name="create()" visibility="public" type="View"/>
+            <UML:Operation name="store(Request)" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+            <UML:Operation name="anular(string)" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="productosDisponibles()" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="descargarPDF(string)" visibility="public" type="Response"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: OrdenCompraController -->
+        <UML:Class xmi.id="ctrl-ordencompra" name="OrdenCompraController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View|JsonResponse"/>
+            <UML:Operation name="create()" visibility="public" type="View"/>
+            <UML:Operation name="store(Request)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+            <UML:Operation name="aprobar(string)" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="anular(string)" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="pdfOrden(string)" visibility="public" type="Response"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: RecepcionController -->
+        <UML:Class xmi.id="ctrl-recepcion" name="RecepcionController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+            <UML:Operation name="confirmar(Request, string)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="anular(Request, string)" visibility="public" type="RedirectResponse"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: EntregaController -->
+        <UML:Class xmi.id="ctrl-entrega" name="EntregaController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: AjusteController -->
+        <UML:Class xmi.id="ctrl-ajuste" name="AjusteController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index(Request)" visibility="public" type="View"/>
+            <UML:Operation name="create()" visibility="public" type="View"/>
+            <UML:Operation name="store(Request)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+            <UML:Operation name="transferencia()" visibility="public" type="View"/>
+            <UML:Operation name="storeTransferencia(Request)" visibility="public" type="RedirectResponse"/>
+            <UML:Operation name="buscarProductos(Request)" visibility="public" type="JsonResponse"/>
+            <UML:Operation name="inventarioBodega(Request)" visibility="public" type="JsonResponse"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: ContabilidadController -->
+        <UML:Class xmi.id="ctrl-contabilidad" name="ContabilidadController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="index()" visibility="public" type="View"/>
+            <UML:Operation name="cuentas()" visibility="public" type="View"/>
+            <UML:Operation name="show(string)" visibility="public" type="View"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Controller: ImpresionController -->
+        <UML:Class xmi.id="ctrl-impresion" name="ImpresionController" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Operation name="ticketFactura(string)" visibility="public" type="View"/>
+            <UML:Operation name="imprimirDirecto(string)" visibility="public" type="JsonResponse"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+      </UML:Package>
+      
+      <!-- ============================================= -->
+      <!-- PAQUETE: SERVICES                            -->
+      <!-- ============================================= -->
+      <UML:Package xmi.id="pkg-services" name="App\Services">
+        
+        <!-- Service: FirebaseService -->
+        <UML:Class xmi.id="svc-firebase" name="FirebaseService" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="database" visibility="protected" type="Database"/>
+            <UML:Operation name="__construct()" visibility="public" type="void"/>
+            <UML:Operation name="syncProducts(array, string)" visibility="public" type="int"/>
+            <UML:Operation name="getReference(string)" visibility="public" type="Reference"/>
+            <UML:Operation name="getValue(string)" visibility="public" type="mixed"/>
+            <UML:Operation name="setValue(string, mixed)" visibility="public" type="void"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+      </UML:Package>
+      
+      <!-- ============================================= -->
+      <!-- PAQUETE: COMMANDS (Console)                  -->
+      <!-- ============================================= -->
+      <UML:Package xmi.id="pkg-commands" name="App\Console\Commands">
+        
+        <!-- Command: SyncProductsToFirebase -->
+        <UML:Class xmi.id="cmd-syncproducts" name="SyncProductsToFirebase" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="signature" visibility="protected" type="string"/>
+            <UML:Attribute name="description" visibility="protected" type="string"/>
+            <UML:Operation name="handle(FirebaseService)" visibility="public" type="int"/>
+            <UML:Operation name="extractProducts(string)" visibility="protected" type="Collection"/>
+            <UML:Operation name="transformProducts(Collection)" visibility="protected" type="array"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Command: SyncClientsToFirebase -->
+        <UML:Class xmi.id="cmd-syncclients" name="SyncClientsToFirebase" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="signature" visibility="protected" type="string"/>
+            <UML:Attribute name="description" visibility="protected" type="string"/>
+            <UML:Operation name="handle(FirebaseService)" visibility="public" type="int"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Command: SyncFirebaseToPostgres -->
+        <UML:Class xmi.id="cmd-syncfirebase" name="SyncFirebaseToPostgres" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="signature" visibility="protected" type="string"/>
+            <UML:Attribute name="description" visibility="protected" type="string"/>
+            <UML:Operation name="handle(FirebaseService)" visibility="public" type="int"/>
+            <UML:Operation name="syncProducts(FirebaseService)" visibility="protected" type="void"/>
+            <UML:Operation name="syncClients(FirebaseService)" visibility="protected" type="void"/>
+            <UML:Operation name="syncInvoices(FirebaseService)" visibility="protected" type="void"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+        <!-- Command: SyncAuxiliaryTablesToFirebase -->
+        <UML:Class xmi.id="cmd-syncaux" name="SyncAuxiliaryTablesToFirebase" visibility="public">
+          <UML:Classifier.feature>
+            <UML:Attribute name="signature" visibility="protected" type="string"/>
+            <UML:Attribute name="description" visibility="protected" type="string"/>
+            <UML:Operation name="handle(FirebaseService)" visibility="public" type="int"/>
+            <UML:Operation name="syncTable(FirebaseService, string, string, array, bool, string)" visibility="private" type="void"/>
+          </UML:Classifier.feature>
+        </UML:Class>
+        
+      </UML:Package>
+      
+      <!-- ============================================= -->
+      <!-- ASOCIACIONES (Relaciones entre clases)       -->
+      <!-- ============================================= -->
+      <UML:Package xmi.id="pkg-associations" name="Associations">
+        
+        <!-- Productos -> Categoria -->
+        <UML:Association xmi.id="assoc-prod-cat">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="model-productos" multiplicity="*" name="productos"/>
+            <UML:AssociationEnd type="model-categoria" multiplicity="1" name="categoria"/>
+          </UML:Association.connection>
+        </UML:Association>
+        
+        <!-- Productos -> Proveedor -->
+        <UML:Association xmi.id="assoc-prod-prov">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="model-productos" multiplicity="*" name="productos"/>
+            <UML:AssociationEnd type="model-proveedor" multiplicity="1" name="proveedor"/>
+          </UML:Association.connection>
+        </UML:Association>
+        
+        <!-- Proxbod -> Productos -->
+        <UML:Association xmi.id="assoc-pxb-prod">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="model-proxbod" multiplicity="*" name="stockRegistros"/>
+            <UML:AssociationEnd type="model-productos" multiplicity="1" name="producto"/>
+          </UML:Association.connection>
+        </UML:Association>
+        
+        <!-- Proxbod -> Bodega -->
+        <UML:Association xmi.id="assoc-pxb-bod">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="model-proxbod" multiplicity="*" name="stockRegistros"/>
+            <UML:AssociationEnd type="model-bodega" multiplicity="1" name="bodega"/>
+          </UML:Association.connection>
+        </UML:Association>
+        
+        <!-- Cliente -> Ciudad -->
+        <UML:Association xmi.id="assoc-cli-ciu">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="model-cliente" multiplicity="*" name="clientes"/>
+            <UML:AssociationEnd type="model-ciudad" multiplicity="1" name="ciudad"/>
+          </UML:Association.connection>
+        </UML:Association>
+        
+        <!-- Compra -> Proveedor -->
+        <UML:Association xmi.id="assoc-com-prov">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="model-compra" multiplicity="*" name="compras"/>
+            <UML:AssociationEnd type="model-proveedor" multiplicity="1" name="proveedor"/>
+          </UML:Association.connection>
+        </UML:Association>
+        
+        <!-- Recepcion -> Compra -->
+        <UML:Association xmi.id="assoc-rec-com">
+          <UML:Association.connection>
+            <UML:AssociationEnd type="model-recepcion" multiplicity="*" name="recepciones"/>
+            <UML:AssociationEnd type="model-compra" multiplicity="1" name="compra"/>
+          </UML:Association.connection>
+        </UML:Association>
+        
+        <!-- Controllers use FirebaseService -->
+        <UML:Dependency xmi.id="dep-sync-firebase">
+          <UML:Dependency.client>
+            <UML:Class xmi.idref="cmd-syncproducts"/>
+          </UML:Dependency.client>
+          <UML:Dependency.supplier>
+            <UML:Class xmi.idref="svc-firebase"/>
+          </UML:Dependency.supplier>
+        </UML:Dependency>
+        
+      </UML:Package>
+      
+    </UML:Model>
+  </XMI.content>
+</XMI>
